@@ -1,0 +1,43 @@
+name: Import full source
+
+on:
+  push:
+    paths:
+      - '.bootstrap/source.trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Download source archive
+        run: |
+          URL=$(jq -r .zip_url source.json)
+          curl -fL "$URL" -o /tmp/source.zip
+          ls -lh /tmp/source.zip
+
+      - name: Replace sources
+        run: |
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          unzip -q /tmp/source.zip -d . -x '.github/*'
+
+      - name: Commit and push
+        run: |
+          git config user.name "CianLaw"
+          git config user.email "284496078+CianLaw@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Import full GitHub App Market 1.9.3 sources"
+            git push origin HEAD:main
+          fi
