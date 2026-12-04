@@ -32,7 +32,7 @@ interface InstalledAppDao {
     @Query("SELECT * FROM installed_apps WHERE repoId = :repoId ORDER BY installedAt DESC")
     fun getAppsByRepoIdAsFlow(repoId: Long): Flow<List<InstalledAppEntity>>
 
-    @Query("SELECT COUNT(*) FROM installed_apps WHERE isUpdateAvailable = 1")
+    @Query("SELECT COUNT(*) FROM installed_apps WHERE isUpdateAvailable = 1 AND updateCheckEnabled = 1 AND isPendingInstall = 0")
     fun getUpdateCount(): Flow<Int>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

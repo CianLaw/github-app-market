@@ -270,7 +270,7 @@ fun LeaderboardContent(
                 val entries = selectedCategory?.entries.orEmpty()
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, top = Spacing.xs, bottom = Spacing.xxl),
+                    contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, top = Spacing.xs, bottom = 112.dp),
                     verticalArrangement = Arrangement.spacedBy(Spacing.sm),
                 ) {
                     itemsIndexed(entries, key = { _, entry -> entry.fullName }) { index, entry ->

@@ -58,7 +58,6 @@ fun KomiScaffold(
     val inkDividers = isManga && dividers
 
     val backdrop = if (isManga) remember(colors) { clayBackdrop(colors) } else null
-
     Box(
         modifier =
             modifier.fillMaxSize().then(

@@ -73,7 +73,7 @@ fun KomiBottomBar(
         }
 
         is ClassicPersonality -> {
-            ClassicBottomBar(
+            PlatformClassicBottomBar(
                 items = items,
                 selectedId = selectedId,
                 onSelect = onSelect,
@@ -161,7 +161,7 @@ private fun MangaBottomBar(
 }
 
 @Composable
-private fun ClassicBottomBar(
+internal fun ClassicBottomBarFallback(
     items: ImmutableList<KomiNavItem>,
     selectedId: String,
     onSelect: (String) -> Unit,

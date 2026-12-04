@@ -1,6 +1,7 @@
 package zed.rainxch.profile.presentation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,6 +39,7 @@ fun ProfileRoot(
     onNavigateToAuthentication: () -> Unit,
     onNavigateToStarredRepos: () -> Unit,
     onNavigateToDownloads: () -> Unit,
+    onNavigateToAppUpdates: () -> Unit,
     onNavigateToFavouriteRepos: () -> Unit,
     onNavigateToRecentlyViewed: () -> Unit,
     onNavigateToSearch: () -> Unit,
@@ -75,6 +77,10 @@ fun ProfileRoot(
 
                 ProfileAction.OnDownloadsClick -> {
                     onNavigateToDownloads()
+                }
+
+                ProfileAction.OnAppUpdatesClick -> {
+                    onNavigateToAppUpdates()
                 }
 
                 ProfileAction.OnFavouriteReposClick -> {
@@ -150,6 +156,7 @@ fun ProfileScreen(
         ) {
             LazyColumn(
                 state = listState,
+                contentPadding = PaddingValues(bottom = 112.dp),
                 modifier =
                     Modifier
                         .constrainedContentWidth()

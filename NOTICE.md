@@ -24,3 +24,20 @@ The MIUI / HyperOS-inspired visual language used in this build (large page title
 - Licensed under the Apache License, Version 2.0
 
 Only the visual design and interaction patterns were adapted for this GitHub-focused build; the data layer, networking and application logic remain those of GitHub App Market / Komi Store.
+
+## Liquid glass floating bottom bar
+
+The liquid-glass floating bottom bar is a source-level port of `FloatingBottomBar.kt` and its animation/lens
+helpers from **AppMarket** (same repository and copyright above), with package names adjusted for this
+Kotlin Multiplatform project. The port keeps the original Apache-2.0 file headers.
+
+The blur, runtime-shader and backdrop implementation bundled under
+`core/presentation/src/androidMain/kotlin/top/yukonga/miuix/kmp/` is copied from **compose-miuix-ui**
+(Miuix `miuix-blur` / `miuix-shader` 0.9.4):
+
+- https://github.com/miuix-kotlin-multiplatform/compose-miuix-ui
+- Copyright 2026, compose-miuix-ui contributors
+- Licensed under the Apache License, Version 2.0
+
+The interaction model is mirrored from KernelSU's Miuix floating bottom bar. No upstream code is relicensed;
+all copied files retain their original copyright and SPDX headers.

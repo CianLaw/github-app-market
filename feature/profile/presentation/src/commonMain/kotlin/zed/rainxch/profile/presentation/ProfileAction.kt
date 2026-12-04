@@ -10,6 +10,9 @@ sealed interface ProfileAction {
     data object OnFavouriteReposClick : ProfileAction
 
     data object OnDownloadsClick : ProfileAction
+
+    data object OnAppUpdatesClick : ProfileAction
+
     data class OnRepositoriesClick(val username: String) : ProfileAction
 
     data object OnLogoutDismiss : ProfileAction

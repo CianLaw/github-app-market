@@ -13,7 +13,7 @@ import zed.rainxch.core.presentation.personality.utils.PersonalityPreview
 fun BottomNavigation(
     currentScreen: GithubStoreGraph,
     onNavigate: (GithubStoreGraph) -> Unit,
-    isUpdateAvailable: Boolean,
+    appUpdateCount: Int,
     modifier: Modifier = Modifier,
     hasUnreadAnnouncements: Boolean = false,
 ) {
@@ -32,7 +32,8 @@ fun BottomNavigation(
                     selectedIcon = item.iconFilled,
                     badgeCount =
                         when {
-                            item.screen == GithubStoreGraph.AppsScreen && isUpdateAvailable -> 1
+                            item.screen == GithubStoreGraph.ProfileGraph.ProfileScreen && appUpdateCount > 0 ->
+                                appUpdateCount
                             item.screen == GithubStoreGraph.ProfileGraph.ProfileScreen && hasUnreadAnnouncements -> 1
                             else -> 0
                         },
@@ -62,7 +63,7 @@ fun BottomNavigationPreview() {
         BottomNavigation(
             currentScreen = GithubStoreGraph.ExploreScreen,
             onNavigate = {},
-            isUpdateAvailable = true,
+            appUpdateCount = 2,
         )
     }
 }

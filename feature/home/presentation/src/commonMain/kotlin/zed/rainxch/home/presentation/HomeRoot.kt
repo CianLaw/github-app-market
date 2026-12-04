@@ -225,7 +225,7 @@ private fun BoxScope.HomeChartFeed(
     LazyColumn(
         state = listState,
         modifier = Modifier.constrainedContentWidth().fillMaxSize().align(Alignment.TopCenter),
-        contentPadding = PaddingValues(bottom = 32.dp),
+        contentPadding = PaddingValues(bottom = 112.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         stickyHeader(key = "home_chart_tabs", contentType = "tabs") {

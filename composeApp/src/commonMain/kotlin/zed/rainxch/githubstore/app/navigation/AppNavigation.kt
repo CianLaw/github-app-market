@@ -36,6 +36,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import zed.rainxch.apps.presentation.AppsRoot
 import zed.rainxch.apps.presentation.AppsViewModel
+import zed.rainxch.apps.presentation.AppUpdatesRoot
 import zed.rainxch.apps.presentation.import.EXTERNAL_IMPORT_OPEN_LINK_SHEET_KEY
 import zed.rainxch.apps.presentation.import.ExternalImportRoot
 import zed.rainxch.apps.presentation.starred.StarredPickerRoot
@@ -48,6 +49,8 @@ import zed.rainxch.core.presentation.components.adaptive.AdaptiveListDetailScaff
 import zed.rainxch.core.presentation.components.adaptive.rememberAdaptiveListDetailState
 import zed.rainxch.core.presentation.locals.LocalAnimatedVisibilityScope
 import zed.rainxch.core.presentation.locals.LocalContentWidth
+import zed.rainxch.core.presentation.liquid.LocalLiquidBackdrop
+import zed.rainxch.core.presentation.liquid.rememberLiquidBackdrop
 import zed.rainxch.core.presentation.locals.LocalPersonality
 import zed.rainxch.core.presentation.locals.LocalScrollbarEnabled
 import zed.rainxch.core.presentation.locals.LocalSharedTransitionScope
@@ -151,11 +154,18 @@ fun AppNavigation(
                                 .allowedScreens()
                                 .any { it.screen::class == currentScreen::class }
 
+                    val liquidBackground = LocalPersonality.current.colors.background
+                    val liquidBackdrop = rememberLiquidBackdrop {
+                        drawRect(liquidBackground)
+                        drawContent()
+                    }
+
+                    CompositionLocalProvider(LocalLiquidBackdrop provides liquidBackdrop) {
                     SharedTransitionLayout(
                         modifier =
                             Modifier.padding(
-                                bottom = if (showBottomBar) bottomBarHeight else 0.dp,
-                            ),
+                                bottom = if (showBottomBar && liquidBackdrop == null) bottomBarHeight else 0.dp,
+                            ).then(liquidBackdrop?.sourceModifier ?: Modifier),
                     ) {
                         NavHost(
                             navController = navController,
@@ -808,6 +818,9 @@ fun AppNavigation(
                             profileGraph(
                                 navController = navController,
                                 unreadAnnouncementsCount = announcementsViewModel.unreadCount,
+                                onNavigateToAppUpdates = {
+                                    navController.navigate(GithubStoreGraph.AppUpdatesScreen)
+                                },
                             )
 
                             composable<GithubStoreGraph.RecentlyViewedScreen> {
@@ -913,6 +926,20 @@ fun AppNavigation(
                             composable<GithubStoreGraph.HostTokensScreen> {
                                 HostTokensRoot(
                                     onNavigateBack = { navController.popBackStack() },
+                                )
+                            }
+
+                            composable<GithubStoreGraph.AppUpdatesScreen> {
+                                AppUpdatesRoot(
+                                    onNavigateBack = { navController.navigateUp() },
+                                    onNavigateToApps = {
+                                        navController.navigate(GithubStoreGraph.AppsScreen)
+                                    },
+                                    onNavigateToExternalImport = {
+                                        navController.navigate(GithubStoreGraph.ExternalImportScreen)
+                                    },
+                                    viewModel = appsViewModel,
+                                    state = appsState,
                                 )
                             }
 
@@ -1031,10 +1058,14 @@ fun AppNavigation(
                                     restoreState = true
                                 }
                             },
-                            isUpdateAvailable = appsState.apps.any { it.installedApp.isUpdateAvailable },
-                            // Upstream announcements are not surfaced in this build.
+                            appUpdateCount = appsState.apps.count {
+                                it.installedApp.isUpdateAvailable &&
+                                    it.installedApp.updateCheckEnabled &&
+                                    !it.installedApp.isPendingInstall
+                            },
                             hasUnreadAnnouncements = false,
                         )
+                    }
                     }
                 }
             }

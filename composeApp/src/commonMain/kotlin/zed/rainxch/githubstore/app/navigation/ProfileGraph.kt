@@ -12,6 +12,7 @@ import zed.rainxch.profile.presentation.ProfileRoot
 fun NavGraphBuilder.profileGraph(
     navController: NavHostController,
     unreadAnnouncementsCount: StateFlow<Int>,
+    onNavigateToAppUpdates: () -> Unit,
 ) {
     navigation<GithubStoreGraph.ProfileGraph>(
         startDestination = GithubStoreGraph.ProfileGraph.ProfileScreen,
@@ -28,6 +29,7 @@ fun NavGraphBuilder.profileGraph(
                 onNavigateToDownloads = {
                     navController.navigate(GithubStoreGraph.AppsScreen)
                 },
+                onNavigateToAppUpdates = onNavigateToAppUpdates,
                 onNavigateToFavouriteRepos = {
                     navController.navigate(GithubStoreGraph.FavouritesScreen)
                 },

@@ -6,4 +6,5 @@ data class ProfileState(
     val userProfile: UserProfile? = null,
     val isLogoutDialogVisible: Boolean = false,
     val isUserLoggedIn: Boolean = false,
+    val appUpdateCount: Int = 0,
 )

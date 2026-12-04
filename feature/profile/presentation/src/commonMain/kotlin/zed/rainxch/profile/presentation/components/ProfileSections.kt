@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Favorite
@@ -126,6 +127,23 @@ fun LazyListScope.profileSections(
     item(key = "updates_list") {
         KomiList(
             items = persistentListOf(
+                KomiListItem(
+                    title = stringResource(Res.string.app_updates_entry_title),
+                    subtitle =
+                        if (state.appUpdateCount > 0) {
+                            stringResource(Res.string.app_updates_entry_count, state.appUpdateCount)
+                        } else {
+                            stringResource(Res.string.app_updates_entry_none)
+                        },
+                    icon = Icons.Default.Update,
+                    trailing =
+                        if (state.appUpdateCount > 0) {
+                            KomiListTrailing.Badge(state.appUpdateCount)
+                        } else {
+                            KomiListTrailing.Chevron
+                        },
+                    onClick = { onAction(ProfileAction.OnAppUpdatesClick) },
+                ),
                 KomiListItem(
                     title = stringResource(Res.string.whats_new_title),
                     subtitle = stringResource(Res.string.whats_new_profile_description),

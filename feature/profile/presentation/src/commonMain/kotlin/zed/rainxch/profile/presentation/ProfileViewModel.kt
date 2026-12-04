@@ -12,10 +12,12 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import zed.rainxch.core.domain.repository.InstalledAppsRepository
 import zed.rainxch.core.domain.repository.UserSessionRepository
 
 class ProfileViewModel(
-    private val userSessionRepository: UserSessionRepository
+    private val userSessionRepository: UserSessionRepository,
+    private val installedAppsRepository: InstalledAppsRepository,
 ) : ViewModel() {
     private var userProfileJob: Job? = null
 
@@ -26,6 +28,7 @@ class ProfileViewModel(
         .onStart {
             if (!hasLoadedInitialData) {
                 observeLoggedInStatus()
+                observeAppUpdateCount()
 
                 hasLoadedInitialData = true
             }
@@ -51,6 +54,14 @@ class ProfileViewModel(
         }
     }
 
+    private fun observeAppUpdateCount() {
+        viewModelScope.launch {
+            installedAppsRepository.getUpdateCount().collect { count ->
+                _state.update { it.copy(appUpdateCount = count) }
+            }
+        }
+    }
+
     private fun loadUserProfile() {
         userProfileJob?.cancel()
 
@@ -64,6 +75,8 @@ class ProfileViewModel(
     fun onAction(action: ProfileAction) {
         when (action) {
             ProfileAction.OnDownloadsClick -> Unit
+
+            ProfileAction.OnAppUpdatesClick -> Unit
 
             ProfileAction.OnLogoutClick -> {
                 _state.update {

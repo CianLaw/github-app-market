@@ -63,6 +63,9 @@ sealed interface GithubStoreGraph {
     data object AppsScreen : GithubStoreGraph
 
     @Serializable
+    data object AppUpdatesScreen : GithubStoreGraph
+
+    @Serializable
     data object ExternalImportScreen : GithubStoreGraph
 
     @Serializable
