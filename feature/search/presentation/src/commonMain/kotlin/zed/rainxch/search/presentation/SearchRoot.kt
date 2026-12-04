@@ -90,6 +90,7 @@ import zed.rainxch.core.presentation.utils.constrainedContentWidth
 import zed.rainxch.core.presentation.utils.toIcon
 import zed.rainxch.core.presentation.utils.toLabel
 import zed.rainxch.githubstore.core.presentation.res.Res
+import zed.rainxch.githubstore.core.presentation.res.bottom_nav_search_title
 import zed.rainxch.githubstore.core.presentation.res.clipboard_link_detected
 import zed.rainxch.githubstore.core.presentation.res.detected_links
 import zed.rainxch.githubstore.core.presentation.res.dismiss
@@ -125,6 +126,7 @@ fun SearchRoot(
     onNavigateToDetailsFromLink: (owner: String, repo: String) -> Unit,
     onNavigateToDeveloperProfile: (username: String) -> Unit,
     viewModel: SearchViewModel = koinViewModel(),
+    leaderboardContent: @Composable () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -147,6 +149,7 @@ fun SearchRoot(
     SearchScreen(
         state = state,
         toastState = toastState,
+        leaderboardContent = leaderboardContent,
         onAction = { action ->
             when (action) {
                 is SearchAction.OnRepositoryClick -> {
@@ -230,10 +233,16 @@ fun SearchScreen(
     state: SearchState,
     toastState: KomiToastState,
     onAction: (SearchAction) -> Unit,
+    leaderboardContent: @Composable () -> Unit = {},
 ) {
     val colors = LocalPersonality.current.colors
     val focusRequester = remember { FocusRequester() }
     val listState = rememberLazyStaggeredGridState()
+    val showLeaderboard =
+        state.query.isBlank() &&
+            state.repositories.isEmpty() &&
+            !state.isLoading &&
+            state.errorMessage == null
 
     val shouldLoadMore by remember {
         derivedStateOf {
@@ -313,7 +322,7 @@ fun SearchScreen(
     }
 
     LaunchedEffect(Unit) {
-        if (state.query.isEmpty()) {
+        if (state.query.isEmpty() && !showLeaderboard) {
             focusRequester.requestFocus()
         }
     }
@@ -328,14 +337,16 @@ fun SearchScreen(
         },
         toastState = toastState,
         floatingActionButton = {
-            KomiFab(
-                onClick = {
-                    onAction(SearchAction.OnFabClick)
-                },
-                icon = Icons.Default.Link,
-                contentDescription = stringResource(Res.string.open_github_link),
-                label = stringResource(Res.string.open_github_link),
-            )
+            if (!showLeaderboard) {
+                KomiFab(
+                    onClick = {
+                        onAction(SearchAction.OnFabClick)
+                    },
+                    icon = Icons.Default.Link,
+                    contentDescription = stringResource(Res.string.open_github_link),
+                    label = stringResource(Res.string.open_github_link),
+                )
+            }
         },
     ) { innerPadding ->
         Box(
@@ -378,17 +389,19 @@ fun SearchScreen(
                     )
                 }
 
-                PlatformPicker(
-                    state = state,
-                    onAction = onAction
-                )
+                if (!showLeaderboard) {
+                    PlatformPicker(
+                        state = state,
+                        onAction = onAction
+                    )
 
-                ActiveFiltersStrip(
-                    state = state,
-                    onAction = onAction
-                )
+                    ActiveFiltersStrip(
+                        state = state,
+                        onAction = onAction
+                    )
 
-                Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(6.dp))
+                }
 
                 if (state.totalCount != null) {
                     KomiText(
@@ -406,7 +419,8 @@ fun SearchScreen(
                     )
                 }
 
-                if (state.query.isBlank() &&
+                if (!showLeaderboard &&
+                    state.query.isBlank() &&
                     state.repositories.isEmpty() &&
                     state.recentSearches.isNotEmpty() &&
                     !state.isLoading
@@ -426,6 +440,10 @@ fun SearchScreen(
                 }
 
                 Box(Modifier.fillMaxSize()) {
+                    if (showLeaderboard) {
+                        leaderboardContent()
+                    }
+
                     if (state.isLoading && state.repositories.isEmpty()) {
                         Box(
                             modifier = Modifier.fillMaxSize().imePadding(),
@@ -844,54 +862,65 @@ private fun SearchTopbar(
     state: SearchState,
     focusRequester: FocusRequester,
 ) {
-    Row(
+    Column(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp),
     ) {
-        val colors = LocalPersonality.current.colors
-        val shape = LocalPersonality.current.shape
-        KomiTextField(
-            value = state.query,
-            onValueChange = { value ->
-                onAction(SearchAction.OnSearchChange(value))
-            },
-            placeholder = stringResource(Res.string.search_repositories_hint),
-            leadingIcon = Icons.Default.Search,
-            trailing = {
-                if (state.query.isNotEmpty()) {
-                    Box(
-                        modifier = Modifier
-                            .size(28.dp)
-                            .clip(RoundedCornerShape(shape.cornerSmall))
-                            .clickable { onAction(SearchAction.OnClearClick) },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        KomiIcon(
-                            imageVector = Icons.Default.Clear,
-                            contentDescription = stringResource(Res.string.dismiss),
-                            modifier = Modifier.size(18.dp),
-                            tint = colors.onSurfaceVariant,
-                        )
-                    }
-                }
-            },
-            keyboardType = KeyboardType.Text,
-            onCommit = { onAction(SearchAction.OnSearchImeClick) },
-            modifier = Modifier
-                .weight(1f)
-                .focusRequester(focusRequester),
-            multiline = false
+        KomiText(
+            text = stringResource(Res.string.bottom_nav_search_title),
+            role = KomiTextRole.Display,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 2.dp, bottom = 10.dp),
         )
 
-        FiltersPillButton(
-            activeCount = state.activeFilterCount,
-            onClick = { onAction(SearchAction.OnToggleFiltersSheet) },
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            val colors = LocalPersonality.current.colors
+            val shape = LocalPersonality.current.shape
+            KomiTextField(
+                value = state.query,
+                onValueChange = { value ->
+                    onAction(SearchAction.OnSearchChange(value))
+                },
+                placeholder = stringResource(Res.string.search_repositories_hint),
+                leadingIcon = Icons.Default.Search,
+                trailing = {
+                    if (state.query.isNotEmpty()) {
+                        Box(
+                            modifier = Modifier
+                                .size(28.dp)
+                                .clip(RoundedCornerShape(shape.cornerSmall))
+                                .clickable { onAction(SearchAction.OnClearClick) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            KomiIcon(
+                                imageVector = Icons.Default.Clear,
+                                contentDescription = stringResource(Res.string.dismiss),
+                                modifier = Modifier.size(18.dp),
+                                tint = colors.onSurfaceVariant,
+                            )
+                        }
+                    }
+                },
+                keyboardType = KeyboardType.Text,
+                onCommit = { onAction(SearchAction.OnSearchImeClick) },
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(focusRequester),
+                multiline = false
+            )
+
+            FiltersPillButton(
+                activeCount = state.activeFilterCount,
+                onClick = { onAction(SearchAction.OnToggleFiltersSheet) },
+            )
+        }
     }
 }
 

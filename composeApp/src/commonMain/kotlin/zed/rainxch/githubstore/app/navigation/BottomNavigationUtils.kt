@@ -33,10 +33,10 @@ object BottomNavigationUtils {
                 screen = GithubStoreGraph.ChartsScreen,
             ),
             BottomNavigationItem(
-                titleRes = Res.string.bottom_nav_leaderboard_title,
-                iconOutlined = Icons.Outlined.Leaderboard,
-                iconFilled = Icons.Filled.Leaderboard,
-                screen = GithubStoreGraph.LeaderboardScreen,
+                titleRes = Res.string.bottom_nav_search_title,
+                iconOutlined = Icons.Outlined.Search,
+                iconFilled = Icons.Filled.Search,
+                screen = GithubStoreGraph.SearchScreen(),
             ),
             BottomNavigationItem(
                 titleRes = Res.string.downloads,

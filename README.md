@@ -20,19 +20,20 @@ The official GitHub App Market logo is stored in `media-resources/github_app_mar
 |---|---|
 | Application name | GitHub App Market |
 | Application ID | `com.githubappmarket.app` (the Kotlin namespace stays `zed.rainxch.githubstore`) |
-| Version | `1.9.5` (`versionCode` 190203) |
+| Version | `1.9.7` (`versionCode` 190205) |
 | Min / target / compile SDK | 26 / 36 / 36 |
 | Gradle / AGP / Kotlin | 8.14.3 / 8.13.2 / 2.3.10 (Compose Multiplatform 1.10.3) |
 | Android module | `:composeApp` |
 
 Navigation: **Home** (feed + search field) · **Explore** (trending / releases / popular) ·
-**Leaderboard** (GitHub open-source projects ranked by stars) ·
+**Search** (GitHub open-source leaderboard + repository search) ·
 **Downloads** (downloads, ready-to-install apps and updates) · **Favorites** · **Settings**
 (GitHub account, appearance, downloads, About; power-user options are under *Advanced*).
 
 ## GitHub open-source leaderboard
 
-The **Leaderboard** page ranks public GitHub repositories by stars: an overall top list plus 16 categories
+The **Search** page opens on a GitHub open-source leaderboard and turns into repository search as soon as you type.
+The leaderboard ranks public GitHub repositories by stars: an overall top list plus 16 categories
 (AI / ML, Web, mobile, developer tools, games, databases, DevOps, learning resources, Python, TypeScript,
 Rust, Go, Kotlin, Java, C++ and more). Each row shows rank, owner, description, stars, forks and language,
 and opens the normal repository details page. The seed dataset lives in
@@ -55,7 +56,7 @@ download. On launch the app registers itself as an installed app whose source is
 `CianLaw/github-app-market` (throttled to one check every 6 hours), and the regular periodic update worker
 checks it too. A new release shows up under **Apps → Updates** with the usual badge and installs in-app.
 
-* Release tag and `versionName` must match (for example `v1.9.5` / `1.9.5`).
+* Release tag and `versionName` must match (for example `v1.9.7` / `1.9.7`).
 * The release asset must be an `.apk`; the resolver compares `versionCode` and validates both package name
   and signing certificate before installing.
 * The release signing key lives outside the repository (`keystore.properties` + `keystore/`, both git-ignored).

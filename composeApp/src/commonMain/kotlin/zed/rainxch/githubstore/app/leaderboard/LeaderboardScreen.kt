@@ -114,6 +114,29 @@ data class LeaderboardEntry(
 fun LeaderboardRoot(
     onOpenRepository: (owner: String, repo: String) -> Unit,
 ) {
+    KomiScaffold(
+        topBar = {
+            KomiTopBar(
+                title = stringResource(Res.string.leaderboard_title),
+                subtitle = stringResource(Res.string.leaderboard_subtitle),
+                size = KomiTopBarSize.Masthead,
+            )
+        },
+    ) { padding ->
+        LeaderboardContent(
+            onOpenRepository = onOpenRepository,
+            modifier = Modifier.padding(padding),
+        )
+    }
+}
+
+@OptIn(ExperimentalResourceApi::class)
+@Composable
+fun LeaderboardContent(
+    onOpenRepository: (owner: String, repo: String) -> Unit,
+    modifier: Modifier = Modifier,
+    showHero: Boolean = true,
+) {
     var data by remember { mutableStateOf<LeaderboardData?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var selectedCategoryId by remember { mutableStateOf("all") }
@@ -144,23 +167,14 @@ fun LeaderboardRoot(
         data?.categories?.firstOrNull { it.id == selectedCategoryId }
             ?: data?.categories?.firstOrNull()
 
-    KomiScaffold(
-        topBar = {
-            KomiTopBar(
-                title = stringResource(Res.string.leaderboard_title),
-                subtitle = stringResource(Res.string.leaderboard_subtitle),
-                size = KomiTopBarSize.Masthead,
-            )
-        },
-    ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-            when {
-                error != null -> {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
+    Column(modifier = modifier.fillMaxSize()) {
+        when {
+            error != null -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         KomiText(stringResource(Res.string.leaderboard_error), role = KomiTextRole.Label)
                         Spacer(Modifier.height(Spacing.sm))
                         KomiText(
@@ -184,15 +198,17 @@ fun LeaderboardRoot(
                         )
                     }
                 }
+            }
 
-                data == null -> {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        KomiText(stringResource(Res.string.leaderboard_loading), role = KomiTextRole.Body)
-                    }
+            data == null -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    KomiText(stringResource(Res.string.leaderboard_loading), role = KomiTextRole.Body)
                 }
+            }
 
-                else -> {
-                    val loaded = data ?: return@Column
+            else -> {
+                val loaded = data ?: return@Column
+                if (showHero) {
                     HeroCard(
                         projectCount =
                             loaded.categories
@@ -202,46 +218,46 @@ fun LeaderboardRoot(
                         updatedAt = loaded.updatedAt,
                         coverage = loaded.coverage,
                     )
+                }
 
-                    LazyRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        contentPadding = PaddingValues(horizontal = Spacing.lg, vertical = Spacing.sm),
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                    ) {
-                        items(loaded.categories, key = { it.id }) { category ->
-                            KomiChip(
-                                label = category.displayName,
-                                kind = KomiChipKind.Filter,
-                                selected = category.id == selectedCategory?.id,
-                                onClick = { selectedCategoryId = category.id },
-                            )
-                        }
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(horizontal = Spacing.lg, vertical = Spacing.sm),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                ) {
+                    items(loaded.categories, key = { it.id }) { category ->
+                        KomiChip(
+                            label = category.displayName,
+                            kind = KomiChipKind.Filter,
+                            selected = category.id == selectedCategory?.id,
+                            onClick = { selectedCategoryId = category.id },
+                        )
+                    }
+                }
+
+                val entries = selectedCategory?.entries.orEmpty()
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, top = Spacing.xs, bottom = Spacing.xxl),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+                ) {
+                    itemsIndexed(entries, key = { _, entry -> entry.fullName }) { index, entry ->
+                        LeaderboardRow(
+                            entry = entry,
+                            position = index + 1,
+                            onClick = { onOpenRepository(entry.owner, entry.name) },
+                        )
                     }
 
-                    val entries = selectedCategory?.entries.orEmpty()
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, top = Spacing.xs, bottom = Spacing.xxl),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-                    ) {
-                        itemsIndexed(entries, key = { _, entry -> entry.fullName }) { index, entry ->
-                            LeaderboardRow(
-                                entry = entry,
-                                position = index + 1,
-                                onClick = { onOpenRepository(entry.owner, entry.name) },
-                            )
-                        }
-
-                        item {
-                            KomiText(
-                                text = stringResource(Res.string.leaderboard_note),
-                                role = KomiTextRole.Mono,
-                                color = colors.onSurfaceVariant,
-                                fontSize = 11.sp,
-                                lineHeight = 16.sp,
-                                modifier = Modifier.padding(top = Spacing.md, bottom = Spacing.lg),
-                            )
-                        }
+                    item {
+                        KomiText(
+                            text = stringResource(Res.string.leaderboard_note),
+                            role = KomiTextRole.Mono,
+                            color = colors.onSurfaceVariant,
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp,
+                            modifier = Modifier.padding(top = Spacing.md, bottom = Spacing.lg),
+                        )
                     }
                 }
             }

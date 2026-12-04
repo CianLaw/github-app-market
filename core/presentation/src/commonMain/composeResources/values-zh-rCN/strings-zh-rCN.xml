@@ -52,6 +52,7 @@
 
 
     <string name="search_repositories_hint">搜索仓库、描述…</string>
+    <string name="home_search_hint">搜索应用与项目…</string>
 
     <string name="filter_by_language">按语言筛选</string>
 

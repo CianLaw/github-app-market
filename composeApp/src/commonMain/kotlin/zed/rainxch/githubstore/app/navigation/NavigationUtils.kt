@@ -8,7 +8,7 @@ fun NavBackStackEntry?.bottomNavIndex(): Int? {
     return when {
         route.contains("ExploreScreen") -> 0
         route.contains("ChartsScreen") -> 1
-        route.contains("LeaderboardScreen") -> 2
+        route.contains("SearchScreen") -> 2
         route.contains("AppsScreen") -> 3
         route.contains("FavouritesScreen") -> 4
         route.contains("DeveloperProfileScreen") -> null

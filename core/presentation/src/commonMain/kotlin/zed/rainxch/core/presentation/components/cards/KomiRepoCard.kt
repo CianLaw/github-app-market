@@ -40,6 +40,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.stringResource
+import zed.rainxch.githubstore.core.presentation.res.Res
+import zed.rainxch.githubstore.core.presentation.res.repo_card_details
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import zed.rainxch.core.presentation.components.chips.KomiChip
@@ -238,7 +241,7 @@ fun KomiRepoCard(
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     KomiText(
-                        text = "Read",
+                        text = stringResource(Res.string.repo_card_details),
                         role = KomiTextRole.Label,
                         color = colors.onSurface,
                         fontSize = 12.5.sp

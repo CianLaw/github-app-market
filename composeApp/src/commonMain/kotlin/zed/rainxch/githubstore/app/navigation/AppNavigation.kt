@@ -105,6 +105,7 @@ fun AppNavigation(
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val rail = maxWidth < 1140.dp
+            val compactPhoneLayout = maxWidth < 600.dp
             Row(modifier = Modifier.fillMaxSize()) {
                 val desktopDrawerCurrent =
                     navController
@@ -112,7 +113,7 @@ fun AppNavigation(
                         .value
                         .getCurrentScreen()
 
-                if (isDesktop() && desktopDrawerCurrent != null) {
+                if (isDesktop() && !compactPhoneLayout && desktopDrawerCurrent != null) {
                     DesktopSidebar(
                         currentScreen = desktopDrawerCurrent,
                         onNavigate = { target ->
@@ -145,7 +146,7 @@ fun AppNavigation(
                         navController.currentBackStackEntryAsState().value.getCurrentScreen()
                     val showBottomBar =
                         currentScreen != null &&
-                            !isDesktop() &&
+                            (!isDesktop() || compactPhoneLayout) &&
                             BottomNavigationUtils
                                 .allowedScreens()
                                 .any { it.screen::class == currentScreen::class }
@@ -398,6 +399,27 @@ fun AppNavigation(
                                                 )
                                             },
                                             viewModel = searchViewModel,
+                                            leaderboardContent = {
+                                                zed.rainxch.githubstore.app.leaderboard.LeaderboardContent(
+                                                    onOpenRepository = { owner, repo ->
+                                                        if (isExpanded) {
+                                                            listDetailState.select(
+                                                                AdaptiveDetailArgs(
+                                                                    owner = owner,
+                                                                    repo = repo,
+                                                                ),
+                                                            )
+                                                        } else {
+                                                            navController.navigate(
+                                                                GithubStoreGraph.DetailsScreen(
+                                                                    owner = owner,
+                                                                    repo = repo,
+                                                                ),
+                                                            )
+                                                        }
+                                                    },
+                                                )
+                                            },
                                         )
                                     },
                                     detail = { detailArgs ->
