@@ -28,7 +28,7 @@ import zed.rainxch.core.presentation.utils.arrowKeyScroll
 import zed.rainxch.core.presentation.utils.constrainedContentWidth
 import zed.rainxch.githubstore.core.presentation.res.Res
 import zed.rainxch.githubstore.core.presentation.res.logout_success
-import zed.rainxch.githubstore.core.presentation.res.bottom_nav_settings_title
+import zed.rainxch.githubstore.core.presentation.res.bottom_nav_profile_title
 import zed.rainxch.profile.presentation.components.LogoutDialog
 import zed.rainxch.profile.presentation.components.profileSections
 
@@ -37,8 +37,10 @@ fun ProfileRoot(
     onNavigateToDevProfile: (username: String) -> Unit,
     onNavigateToAuthentication: () -> Unit,
     onNavigateToStarredRepos: () -> Unit,
+    onNavigateToDownloads: () -> Unit,
     onNavigateToFavouriteRepos: () -> Unit,
     onNavigateToRecentlyViewed: () -> Unit,
+    onNavigateToSearch: () -> Unit,
     onNavigateToWhatsNew: () -> Unit,
     onNavigateToAnnouncements: () -> Unit,
     onNavigateToTweaks: () -> Unit,
@@ -64,10 +66,15 @@ fun ProfileRoot(
     ProfileScreen(
         state = state,
         hasUnreadAnnouncements = hasUnreadAnnouncements,
+        onSearchClick = onNavigateToSearch,
         onAction = { action ->
             when (action) {
                 ProfileAction.OnLoginClick -> {
                     onNavigateToAuthentication()
+                }
+
+                ProfileAction.OnDownloadsClick -> {
+                    onNavigateToDownloads()
                 }
 
                 ProfileAction.OnFavouriteReposClick -> {
@@ -128,10 +135,11 @@ fun ProfileScreen(
     onAction: (ProfileAction) -> Unit,
     toastState: KomiToastState,
     hasUnreadAnnouncements: Boolean = false,
+    onSearchClick: () -> Unit = {},
 ) {
     KomiScaffold(
         topBar = {
-            KomiTopBar(title = stringResource(Res.string.bottom_nav_settings_title))
+            KomiTopBar(title = stringResource(Res.string.bottom_nav_profile_title))
         },
         toastState = toastState,
     ) { innerPadding ->
@@ -152,6 +160,7 @@ fun ProfileScreen(
                 profileSections(
                     state = state,
                     hasUnreadAnnouncements = hasUnreadAnnouncements,
+                    onSearchClick = onSearchClick,
                     onAction = onAction,
                 )
 

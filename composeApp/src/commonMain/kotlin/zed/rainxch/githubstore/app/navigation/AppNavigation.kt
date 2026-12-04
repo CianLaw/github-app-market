@@ -308,6 +308,9 @@ fun AppNavigation(
                                                 ),
                                             )
                                         },
+                                        onSearchClick = {
+                                            navController.navigate(GithubStoreGraph.SearchScreen())
+                                        },
                                     )
                                 }
                             }
@@ -399,27 +402,6 @@ fun AppNavigation(
                                                 )
                                             },
                                             viewModel = searchViewModel,
-                                            leaderboardContent = {
-                                                zed.rainxch.githubstore.app.leaderboard.LeaderboardContent(
-                                                    onOpenRepository = { owner, repo ->
-                                                        if (isExpanded) {
-                                                            listDetailState.select(
-                                                                AdaptiveDetailArgs(
-                                                                    owner = owner,
-                                                                    repo = repo,
-                                                                ),
-                                                            )
-                                                        } else {
-                                                            navController.navigate(
-                                                                GithubStoreGraph.DetailsScreen(
-                                                                    owner = owner,
-                                                                    repo = repo,
-                                                                ),
-                                                            )
-                                                        }
-                                                    },
-                                                )
-                                            },
                                         )
                                     },
                                     detail = { detailArgs ->

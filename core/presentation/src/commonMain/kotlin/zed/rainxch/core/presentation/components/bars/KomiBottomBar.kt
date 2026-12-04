@@ -170,20 +170,20 @@ private fun ClassicBottomBar(
 ) {
     // HyperOS / MIUI style floating pill: translucent white glass, selected tab gets a soft grey disc.
     val colors = LocalPersonality.current.colors
-    val pillShape = remember { RoundedCornerShape(34.dp) }
+    val pillShape = remember { RoundedCornerShape(32.dp) }
 
     Box(
         modifier =
             modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 10.dp),
+                .padding(start = 24.dp, end = 24.dp, top = 6.dp, bottom = 10.dp),
     ) {
         Row(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(68.dp)
+                    .height(64.dp)
                     .shadow(elevation = 12.dp, shape = pillShape, clip = false)
                     .clip(pillShape)
                     .background(colors.surface.copy(alpha = 0.96f), pillShape)
@@ -193,8 +193,9 @@ private fun ClassicBottomBar(
             items.forEach { item ->
                 val selected = item.id == selectedId
                 val interaction = remember { MutableInteractionSource() }
-                val iconTint = if (selected) colors.primary else colors.onSurfaceVariant
-                val labelTint = if (selected) colors.primary else colors.onSurfaceVariant
+                val idleTint = if (colors.isDark) Color(0xFF9B9BA1) else Color(0xFF8A8A8E)
+                val iconTint = if (selected) colors.primary else idleTint
+                val labelTint = if (selected) colors.primary else idleTint
 
                 Column(
                     modifier =
@@ -212,30 +213,19 @@ private fun ClassicBottomBar(
                     KomiBadgedBox(
                         badge = { KomiBadge(count = item.badgeCount, size = KomiBadgeSize.Sm) },
                     ) {
-                        Box(
-                            modifier =
-                                Modifier
-                                    .size(38.dp)
-                                    .background(
-                                        color = if (selected) colors.surfaceVariant else Color.Transparent,
-                                        shape = CircleShape,
-                                    ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = if (selected) item.selectedIcon ?: item.icon else item.icon,
-                                contentDescription = item.label,
-                                modifier = Modifier.size(23.dp),
-                                tint = iconTint,
-                            )
-                        }
+                        Icon(
+                            imageVector = if (selected) item.selectedIcon ?: item.icon else item.icon,
+                            contentDescription = item.label,
+                            modifier = Modifier.size(24.dp),
+                            tint = iconTint,
+                        )
                     }
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(3.dp))
                     KomiText(
                         text = item.label,
                         role = KomiTextRole.Label,
                         color = labelTint,
-                        fontSize = 11.sp,
+                        fontSize = 10.5.sp,
                         fontWeight = if (selected) androidx.compose.ui.text.font.FontWeight.SemiBold else androidx.compose.ui.text.font.FontWeight.Normal,
                         uppercase = false,
                         maxLines = 1,

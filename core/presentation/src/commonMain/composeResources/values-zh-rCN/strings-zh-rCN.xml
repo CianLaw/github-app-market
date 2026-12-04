@@ -275,9 +275,10 @@
     <string name="released_on_date">发布于 %1$s</string>
 
     <string name="bottom_nav_explore_title">发现</string>
+    <string name="bottom_nav_github_title">GitHub</string>
     <string name="bottom_nav_search_title">搜索</string>
     <string name="bottom_nav_apps_title">应用库</string>
-    <string name="bottom_nav_profile_title">个人资料</string>
+    <string name="bottom_nav_profile_title">我的</string>
 
     <string name="forked_repository">分叉</string>
 
@@ -498,7 +499,7 @@
     <string name="clear_all_history">清除全部</string>
     <string name="remove_search_history_item">移除</string>
 
-    <string name="tweaks_title">调整</string>
+    <string name="tweaks_title">设置</string>
 
     <!-- Monorepo support -->
     <string name="asset_filter_label">资产过滤器</string>
@@ -1423,8 +1424,8 @@
     <string name="bottom_nav_settings_title">设置</string>
     <string name="tweaks_privacy_usage_data_section">使用数据</string>
     <string name="bottom_nav_leaderboard_title">排行</string>
-    <string name="leaderboard_title">GitHub 开源项目排行榜</string>
-    <string name="leaderboard_subtitle">GitHub 全站公开项目 · 按 Star 数排名</string>
+    <string name="leaderboard_title">GitHub</string>
+    <string name="leaderboard_subtitle">开源项目排行榜 · 按 Star 数排名</string>
     <string name="leaderboard_hero_updated">更新于 %1$s</string>
     <string name="leaderboard_loading">榜单加载中…</string>
     <string name="leaderboard_hero_count">%1$d 个项目上榜</string>

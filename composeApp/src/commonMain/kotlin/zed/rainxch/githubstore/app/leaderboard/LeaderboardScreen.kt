@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CallSplit
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -113,6 +114,7 @@ data class LeaderboardEntry(
 @Composable
 fun LeaderboardRoot(
     onOpenRepository: (owner: String, repo: String) -> Unit,
+    onSearchClick: () -> Unit,
 ) {
     KomiScaffold(
         topBar = {
@@ -123,10 +125,40 @@ fun LeaderboardRoot(
             )
         },
     ) { padding ->
-        LeaderboardContent(
-            onOpenRepository = onOpenRepository,
-            modifier = Modifier.padding(padding),
-        )
+        Column(modifier = Modifier.fillMaxSize().padding(padding)) {
+            val colors = LocalPersonality.current.colors
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 12.dp)
+                        .height(50.dp)
+                        .clip(RoundedCornerShape(25.dp))
+                        .background(colors.surfaceVariant)
+                        .clickable(onClick = onSearchClick)
+                        .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Search,
+                    contentDescription = null,
+                    tint = colors.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp),
+                )
+                KomiText(
+                    text = "搜索开源项目",
+                    role = KomiTextRole.Body,
+                    color = colors.onSurfaceVariant,
+                    fontSize = 14.sp,
+                    maxLines = 1,
+                )
+            }
+            LeaderboardContent(
+                onOpenRepository = onOpenRepository,
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 

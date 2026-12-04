@@ -25,11 +25,17 @@ fun NavGraphBuilder.profileGraph(
                 onNavigateToStarredRepos = {
                     navController.navigate(GithubStoreGraph.StarredReposScreen)
                 },
+                onNavigateToDownloads = {
+                    navController.navigate(GithubStoreGraph.AppsScreen)
+                },
                 onNavigateToFavouriteRepos = {
                     navController.navigate(GithubStoreGraph.FavouritesScreen)
                 },
                 onNavigateToRecentlyViewed = {
                     navController.navigate(GithubStoreGraph.RecentlyViewedScreen)
+                },
+                onNavigateToSearch = {
+                    navController.navigate(GithubStoreGraph.SearchScreen())
                 },
                 onNavigateToDevProfile = { username ->
                     navController.navigate(

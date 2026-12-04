@@ -450,9 +450,10 @@
     <string name="details_last_push">Last push %1$s</string>
 
     <string name="bottom_nav_explore_title">Explore</string>
+    <string name="bottom_nav_github_title">GitHub</string>
     <string name="bottom_nav_search_title">Search</string>
     <string name="bottom_nav_apps_title">Library</string>
-    <string name="bottom_nav_profile_title">Profile</string>
+    <string name="bottom_nav_profile_title">Me</string>
 
     <string name="forked_repository">Fork</string>
 
@@ -1527,8 +1528,8 @@
     <string name="settings_advanced_title">Advanced</string>
     <string name="settings_advanced_subtitle">Network, tokens and privacy options for power users</string>
     <string name="bottom_nav_leaderboard_title">Ranks</string>
-    <string name="leaderboard_title">GitHub Open Source Leaderboard</string>
-    <string name="leaderboard_subtitle">Every public project since 2008, ranked by stars</string>
+    <string name="leaderboard_title">GitHub</string>
+    <string name="leaderboard_subtitle">Open-source leaderboard · ranked by stars</string>
     <string name="leaderboard_hero_updated">Updated %1$s</string>
     <string name="leaderboard_loading">Loading leaderboard…</string>
     <string name="leaderboard_hero_count">%1$d projects ranked</string>

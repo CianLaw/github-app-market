@@ -63,6 +63,8 @@ class ProfileViewModel(
 
     fun onAction(action: ProfileAction) {
         when (action) {
+            ProfileAction.OnDownloadsClick -> Unit
+
             ProfileAction.OnLogoutClick -> {
                 _state.update {
                     it.copy(

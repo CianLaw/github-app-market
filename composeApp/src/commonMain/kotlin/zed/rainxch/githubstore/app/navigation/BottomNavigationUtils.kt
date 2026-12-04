@@ -6,16 +6,11 @@ import androidx.compose.material.icons.outlined.*
 import zed.rainxch.githubstore.core.presentation.res.*
 
 /**
- * Simple five-tab navigation for normal users:
- * Home, Explore, Downloads, Favorites, Settings.
- *
- * Each tab maps onto an existing, fully working screen:
- *  - Home      -> ExploreScreen   (personalised release feed + search entry)
- *  - Explore   -> ChartsScreen    (trending / releases / popular charts)
- *  - Downloads -> AppsScreen      (downloads, ready-to-install and installed apps)
- *  - Favorites -> FavouritesScreen
- *  - Settings  -> ProfileScreen   (GitHub account, appearance & downloads settings, About)
- * Search is reached from the search field on Home.
+ * Three-tab mobile navigation:
+ *  - 首页   -> ExploreScreen    (personalised release feed + top search)
+ *  - GitHub -> LeaderboardScreen (open-source project rankings + top search)
+ *  - 我的   -> ProfileScreen     (account, downloads, favourites and settings shortcuts)
+ * Search is embedded at the top of the Home and GitHub pages; it is not a tab.
  */
 object BottomNavigationUtils {
     fun items(): List<BottomNavigationItem> =
@@ -27,33 +22,15 @@ object BottomNavigationUtils {
                 screen = GithubStoreGraph.ExploreScreen,
             ),
             BottomNavigationItem(
-                titleRes = Res.string.bottom_nav_explore_title,
-                iconOutlined = Icons.Outlined.Explore,
-                iconFilled = Icons.Filled.Explore,
-                screen = GithubStoreGraph.ChartsScreen,
+                titleRes = Res.string.bottom_nav_github_title,
+                iconOutlined = Icons.Outlined.Code,
+                iconFilled = Icons.Filled.Code,
+                screen = GithubStoreGraph.LeaderboardScreen,
             ),
             BottomNavigationItem(
-                titleRes = Res.string.bottom_nav_search_title,
-                iconOutlined = Icons.Outlined.Search,
-                iconFilled = Icons.Filled.Search,
-                screen = GithubStoreGraph.SearchScreen(),
-            ),
-            BottomNavigationItem(
-                titleRes = Res.string.downloads,
-                iconOutlined = Icons.Outlined.Download,
-                iconFilled = Icons.Filled.Download,
-                screen = GithubStoreGraph.AppsScreen,
-            ),
-            BottomNavigationItem(
-                titleRes = Res.string.favourites,
-                iconOutlined = Icons.Outlined.FavoriteBorder,
-                iconFilled = Icons.Filled.Favorite,
-                screen = GithubStoreGraph.FavouritesScreen,
-            ),
-            BottomNavigationItem(
-                titleRes = Res.string.bottom_nav_settings_title,
-                iconOutlined = Icons.Outlined.Settings,
-                iconFilled = Icons.Filled.Settings,
+                titleRes = Res.string.bottom_nav_profile_title,
+                iconOutlined = Icons.Outlined.Person,
+                iconFilled = Icons.Filled.Person,
                 screen = GithubStoreGraph.ProfileGraph.ProfileScreen,
             ),
         )

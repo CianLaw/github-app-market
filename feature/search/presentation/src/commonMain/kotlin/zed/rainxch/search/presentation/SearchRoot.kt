@@ -32,6 +32,7 @@ import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridS
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Clear
@@ -41,6 +42,7 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.TravelExplore
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -150,6 +152,7 @@ fun SearchRoot(
         state = state,
         toastState = toastState,
         leaderboardContent = leaderboardContent,
+        onNavigateBack = onNavigateBack,
         onAction = { action ->
             when (action) {
                 is SearchAction.OnRepositoryClick -> {
@@ -234,6 +237,7 @@ fun SearchScreen(
     toastState: KomiToastState,
     onAction: (SearchAction) -> Unit,
     leaderboardContent: @Composable () -> Unit = {},
+    onNavigateBack: () -> Unit = {},
 ) {
     val colors = LocalPersonality.current.colors
     val focusRequester = remember { FocusRequester() }
@@ -333,6 +337,7 @@ fun SearchScreen(
                 onAction = onAction,
                 state = state,
                 focusRequester = focusRequester,
+                onNavigateBack = onNavigateBack,
             )
         },
         toastState = toastState,
@@ -849,6 +854,7 @@ private fun SearchTopbar(
     onAction: (SearchAction) -> Unit,
     state: SearchState,
     focusRequester: FocusRequester,
+    onNavigateBack: () -> Unit,
 ) {
     Column(
         modifier =
@@ -857,12 +863,28 @@ private fun SearchTopbar(
                 .statusBarsPadding()
                 .padding(start = 24.dp, end = 24.dp, top = 18.dp, bottom = 14.dp),
     ) {
-        KomiText(
-            text = stringResource(Res.string.bottom_nav_search_title),
-            role = KomiTextRole.Display,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.padding(start = 2.dp, bottom = 10.dp),
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(bottom = 8.dp),
+        ) {
+            Box(
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(20.dp)).clickable(onClick = onNavigateBack),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(Res.string.dismiss),
+                    tint = LocalPersonality.current.colors.onSurface,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            KomiText(
+                text = stringResource(Res.string.bottom_nav_search_title),
+                role = KomiTextRole.Display,
+                fontWeight = FontWeight.Medium,
+            )
+        }
 
         Row(
             modifier = Modifier.fillMaxWidth(),

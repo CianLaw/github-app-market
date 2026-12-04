@@ -18,10 +18,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.outlined.Campaign
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.runtime.Composable
@@ -57,8 +60,17 @@ import zed.rainxch.profile.presentation.ProfileState
 fun LazyListScope.profileSections(
     state: ProfileState,
     hasUnreadAnnouncements: Boolean,
+    onSearchClick: () -> Unit,
     onAction: (ProfileAction) -> Unit,
 ) {
+    item(key = "profile_search") {
+        ProfileSearchBar(onSearchClick = onSearchClick)
+    }
+
+    item(key = "quick_actions") {
+        ProfileQuickActions(onAction = onAction)
+    }
+
     item(key = "identity") {
         HeroIdentityCard(state = state, onAction = onAction)
     }
@@ -177,6 +189,104 @@ fun LazyListScope.profileSections(
                 ),
             )
         }
+    }
+}
+
+@Composable
+private fun ProfileSearchBar(onSearchClick: () -> Unit) {
+    val colors = LocalPersonality.current.colors
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+                .clip(RoundedCornerShape(25.dp))
+                .background(colors.surfaceVariant)
+                .clickable(onClick = onSearchClick)
+                .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        KomiIcon(
+            imageVector = Icons.Outlined.Search,
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+            tint = colors.onSurfaceVariant,
+        )
+        KomiText(
+            text = "搜索开源项目",
+            role = KomiTextRole.Body,
+            color = colors.onSurfaceVariant,
+            fontSize = 14.sp,
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun ProfileQuickActions(onAction: (ProfileAction) -> Unit) {
+    KomiSurface(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            QuickAction(
+                title = stringResource(Res.string.downloads),
+                icon = Icons.Outlined.Download,
+                onClick = { onAction(ProfileAction.OnDownloadsClick) },
+                modifier = Modifier.weight(1f),
+            )
+            QuickAction(
+                title = stringResource(Res.string.favourites),
+                icon = Icons.Outlined.Favorite,
+                onClick = { onAction(ProfileAction.OnFavouriteReposClick) },
+                modifier = Modifier.weight(1f),
+            )
+            QuickAction(
+                title = stringResource(Res.string.bottom_nav_settings_title),
+                icon = Icons.Outlined.Settings,
+                onClick = { onAction(ProfileAction.OnTweaksClick) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun QuickAction(
+    title: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalPersonality.current.colors
+    Column(
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(16.dp))
+                .clickable(onClick = onClick)
+                .padding(vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Box(
+            modifier = Modifier.size(42.dp).clip(RoundedCornerShape(13.dp)).background(colors.primaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            KomiIcon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(22.dp),
+                tint = colors.primary,
+            )
+        }
+        KomiText(
+            text = title,
+            role = KomiTextRole.Label,
+            color = colors.onSurface,
+            fontSize = 12.sp,
+            maxLines = 1,
+        )
     }
 }
 
