@@ -37,9 +37,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
+          TITLE="${{ steps.meta.outputs.title }}"
           ASSET="/tmp/${{ steps.meta.outputs.asset_name }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$ASSET" --clobber
           else
-            gh release create "$TAG" "$ASSET" --title "${{ steps.meta.outputs.title }}" --notes-file release-notes.md
+            gh release create "$TAG" "$ASSET" --title "$TITLE" --notes-file release-notes.md
           fi
+          gh release edit "$TAG" --title "$TITLE" --notes-file release-notes.md
