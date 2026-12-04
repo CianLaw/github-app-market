@@ -26,7 +26,6 @@ import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -204,7 +203,7 @@ private fun ClassicBottomBar(
                             .fillMaxHeight()
                             .clickable(
                                 interactionSource = interaction,
-                                indication = ripple(bounded = false, radius = 30.dp),
+                                indication = null,
                                 onClick = { onSelect(item.id) },
                             ),
                     horizontalAlignment = Alignment.CenterHorizontally,
