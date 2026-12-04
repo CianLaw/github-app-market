@@ -6,12 +6,16 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import zed.rainxch.core.domain.isDesktop
 import zed.rainxch.core.domain.model.appearance.ContentWidth
 import zed.rainxch.core.presentation.layout.currentWindowWidth
 import zed.rainxch.core.presentation.locals.LocalContentWidth
 
 private val MIN_CONTENT_DP = 480.dp
 private val MAX_CONTENT_DP = 1600.dp
+
+/** One shared reading width for every desktop page. */
+val DesktopContentWidth: Dp = 880.dp
 
 private fun ContentWidth.fraction(): Float =
     when (this) {
@@ -23,8 +27,11 @@ private fun ContentWidth.fraction(): Float =
 @Composable
 @ReadOnlyComposable
 fun contentWidthCap(): Dp {
-    val fraction = LocalContentWidth.current.fraction()
     val windowDp = currentWindowWidth()
+    if (isDesktop()) {
+        return minOf(windowDp, DesktopContentWidth)
+    }
+    val fraction = LocalContentWidth.current.fraction()
     return (windowDp * fraction).coerceIn(MIN_CONTENT_DP, MAX_CONTENT_DP)
 }
 

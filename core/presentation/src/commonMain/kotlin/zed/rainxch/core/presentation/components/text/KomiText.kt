@@ -16,6 +16,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
+import androidx.compose.ui.unit.sp
+import kotlin.math.abs
+import zed.rainxch.core.domain.isDesktop
 import zed.rainxch.core.presentation.locals.LocalPersonality
 import zed.rainxch.core.presentation.personality.classicPersonality
 import zed.rainxch.core.presentation.personality.manga.MangaAccent
@@ -89,6 +92,13 @@ fun KomiText(
     )
 }
 
+// Desktop uses one fixed type scale so similar pieces of UI never render at
+// wildly different sizes. Mobile keeps the denser per-screen sizes.
+private val desktopTypeScaleSp = floatArrayOf(12f, 13f, 14f, 16f, 20f, 24f, 30f)
+
+private fun nearestDesktopTypeSize(sizeSp: Float): Float =
+    desktopTypeScaleSp.minByOrNull { abs(it - sizeSp) } ?: sizeSp
+
 private fun komiTextStyle(
     type: zed.rainxch.core.presentation.personality.model.PersonalityType,
     role: KomiTextRole,
@@ -110,6 +120,21 @@ private fun komiTextStyle(
     if (fontWeight != null) style = style.copy(fontWeight = fontWeight)
     if (letterSpacing.isSpecified) style = style.copy(letterSpacing = letterSpacing)
     if (lineHeight.isSpecified) style = style.copy(lineHeight = lineHeight)
+    if (isDesktop()) {
+        val snapped = nearestDesktopTypeSize(style.fontSize.value)
+        val lineHeightRatio =
+            when (role) {
+                KomiTextRole.Display -> 1.25f
+                KomiTextRole.Title -> 1.3f
+                KomiTextRole.Body -> 1.5f
+                else -> 1.35f
+            }
+        style =
+            style.copy(
+                fontSize = snapped.sp,
+                lineHeight = (snapped * lineHeightRatio).sp,
+            )
+    }
     return style
 }
 

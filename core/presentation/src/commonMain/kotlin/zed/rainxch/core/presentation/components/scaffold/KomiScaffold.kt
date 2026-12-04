@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.HorizontalDivider
@@ -39,6 +41,7 @@ import zed.rainxch.core.presentation.personality.manga.decoration.screentoneFill
 import zed.rainxch.core.presentation.personality.mangaPersonality
 import zed.rainxch.core.presentation.personality.utils.PersonalityPreview
 import zed.rainxch.core.presentation.spacing.Spacing
+import zed.rainxch.core.presentation.utils.contentWidthCap
 
 @Composable
 fun KomiScaffold(
@@ -64,43 +67,53 @@ fun KomiScaffold(
                 if (isManga) Modifier else Modifier.background(colors.background),
             ),
     ) {
-        Scaffold(
-            containerColor = if (isManga) colors.background else Color.Transparent,
-            contentColor = colors.onBackground,
-            topBar = {
-                topBar?.let { bar ->
-                    Column {
-                        bar()
-                        if (inkDividers) HorizontalDivider(thickness = 3.dp, color = colors.outline)
+        Box(
+            modifier =
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .widthIn(max = contentWidthCap())
+                    .fillMaxWidth()
+                    .fillMaxHeight(),
+        ) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                containerColor = if (isManga) colors.background else Color.Transparent,
+                contentColor = colors.onBackground,
+                topBar = {
+                    topBar?.let { bar ->
+                        Column {
+                            bar()
+                            if (inkDividers) HorizontalDivider(thickness = 3.dp, color = colors.outline)
+                        }
                     }
-                }
-            },
-            bottomBar = {
-                bottomBar?.let { bar ->
-                    Column {
-                        if (inkDividers) HorizontalDivider(thickness = 3.dp, color = colors.outline)
-                        bar()
+                },
+                bottomBar = {
+                    bottomBar?.let { bar ->
+                        Column {
+                            if (inkDividers) HorizontalDivider(thickness = 3.dp, color = colors.outline)
+                            bar()
+                        }
                     }
-                }
-            },
-            floatingActionButton = { floatingActionButton?.invoke() },
-        ) { innerPadding ->
-            Box(modifier = Modifier.fillMaxSize()) {
-                if (isManga && grid) {
-                    Box(
-                        modifier = Modifier.matchParentSize()
-                            .gridPaper(color = colors.onSurface, opacity = colors.gridOpacity)
-                    )
-                }
-                if (isManga && screentone) {
-                    Box(
-                        modifier = Modifier.matchParentSize().screentoneFill(
-                            color = colors.onSurface,
-                            opacity = colors.screentoneOpacity
+                },
+                floatingActionButton = { floatingActionButton?.invoke() },
+            ) { innerPadding ->
+                Box(modifier = Modifier.fillMaxSize()) {
+                    if (isManga && grid) {
+                        Box(
+                            modifier = Modifier.matchParentSize()
+                                .gridPaper(color = colors.onSurface, opacity = colors.gridOpacity)
                         )
-                    )
+                    }
+                    if (isManga && screentone) {
+                        Box(
+                            modifier = Modifier.matchParentSize().screentoneFill(
+                                color = colors.onSurface,
+                                opacity = colors.screentoneOpacity
+                            )
+                        )
+                    }
+                    content(innerPadding)
                 }
-                content(innerPadding)
             }
         }
         toastState?.let { KomiToastHost(state = it) }

@@ -30,6 +30,7 @@ import zed.rainxch.core.domain.helpers.ShareManager
 import zed.rainxch.core.domain.repository.TweaksRepository
 import zed.rainxch.core.domain.use_cases.SyncInstalledAppsUseCase
 import zed.rainxch.githubstore.app.deeplink.DeepLinkParser
+import zed.rainxch.githubstore.utils.hideSystemNavigationBar
 import zed.rainxch.githubstore.utils.updateSystemBars
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -62,6 +63,9 @@ class MainActivity : ComponentActivity() {
         }
 
         super.onCreate(savedInstanceState)
+
+        hideSystemNavigationBar()
+        window.decorView.post { hideSystemNavigationBar() }
 
         handleIncomingIntent(intent)
 
@@ -97,6 +101,18 @@ class MainActivity : ComponentActivity() {
                     this@MainActivity.updateSystemBars(isDarkTheme)
                 },
             )
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        hideSystemNavigationBar()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            hideSystemNavigationBar()
         }
     }
 
