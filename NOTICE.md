@@ -14,3 +14,13 @@
 * "GitHub" and the GitHub logo are trademarks of GitHub, Inc. This app is not affiliated with or endorsed by GitHub.
 * The original project's release notes (`core/presentation/src/commonMain/composeResources/files/whatsnew/15..21.json`)
   are kept for reference but are not shown in the app.
+
+## UI design reference
+
+The MIUI / HyperOS-inspired visual language used in this build (large page titles, flat white cards on a light grey canvas, grey pill search field, and the floating translucent bottom navigation bar) is adapted from **AppMarket** by HSSkyBoy:
+
+- https://github.com/HSSkyBoy/AppMarket
+- Copyright (c) 2026 Neko Beillc (HSSkyBoy) & AppMarket contributors
+- Licensed under the Apache License, Version 2.0
+
+Only the visual design and interaction patterns were adapted for this GitHub-focused build; the data layer, networking and application logic remain those of GitHub App Market / Komi Store.

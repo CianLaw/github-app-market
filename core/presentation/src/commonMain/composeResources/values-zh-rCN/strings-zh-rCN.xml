@@ -51,8 +51,8 @@
     <string name="error_unknown">未知错误</string>
 
 
-    <string name="search_repositories_hint">搜索仓库、描述…</string>
-    <string name="home_search_hint">搜索应用与项目…</string>
+    <string name="search_repositories_hint">搜索应用与项目</string>
+    <string name="home_search_hint">搜索开源项目</string>
 
     <string name="filter_by_language">按语言筛选</string>
 
@@ -1370,7 +1370,7 @@
     <string name="repo_pages_pr_state_merged">已合并</string>
     <string name="repo_pages_pr_draft">草稿</string>
     <string name="feed_end_cap">続く · TO BE CONTINUED</string>
-    <string name="feed_masthead_subtitle">发现 · 发现应用</string>
+    <string name="feed_masthead_subtitle">每天发现值得用的开源项目</string>
     <string name="home_masthead_subtitle">ランキング · CHARTS &amp; PICKS</string>
     <string name="feed_platform_picker_title_jp">対応</string>
     <string name="home_chart_popular_jp">人気</string>
@@ -1383,8 +1383,8 @@
     <string name="sidebar_nav_search_jp">検索</string>
     <string name="sidebar_nav_you_jp">あなた</string>
     <string name="sidebar_platform_jp">対応</string>
-    <string name="feed_masthead_title">GitHub App Market</string>
-    <string name="feed_masthead_title_accent">Store</string>
+    <string name="feed_masthead_title">今日</string>
+    <string name="feed_masthead_title_accent">精选</string>
     <string name="platform_section_ios">iOS</string>
     <string name="paper_nord">Nord</string>
     <string name="appearance_section_paper">纸张</string>

@@ -244,30 +244,22 @@ private fun ClassicSurface(
     contentPadding: PaddingValues,
     content: @Composable () -> Unit,
 ) {
-    // Claymorphism: a soft, inflated slab with a cast shadow, a glow on the lit edge and a squish on press.
+    // MIUI / HyperOS style: flat white cards on a light grey canvas, rounded corners and no clay bevel.
     val colors = personality.colors
-    val tones = rememberClayTones()
+    val shape = remember(personality.shape.corner) { RoundedCornerShape(personality.shape.corner) }
     val fill =
         when (paper) {
-            KomiSurfacePaper.Surface -> colors.surface
+            KomiSurfacePaper.Surface ->
+                if (elevation == KomiSurfaceElevation.Flat) colors.surface else colors.surface
             KomiSurfacePaper.Background -> colors.background
         }
-    val depth =
-        when (elevation) {
-            KomiSurfaceElevation.Flat -> 0.dp
-            KomiSurfaceElevation.Card -> 8.dp
-            KomiSurfaceElevation.Raised -> 11.dp
-            KomiSurfaceElevation.Modal -> 16.dp
-        }
 
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val press = animateFloatAsState(if (pressed && onClick != null) 1f else 0f, label = "claySurfacePress")
+    val clickInteraction = remember { MutableInteractionSource() }
     val clickModifier =
         if (onClick != null) {
             Modifier.combinedClickable(
-                interactionSource = interaction,
-                indication = null,
+                interactionSource = clickInteraction,
+                indication = androidx.compose.material3.ripple(bounded = true),
                 onClick = onClick,
                 onLongClick = onLongClick,
             )
@@ -278,17 +270,13 @@ private fun ClassicSurface(
     Box(
         modifier =
             modifier
-                .graphicsLayer {
-                    val scale = 1f - 0.014f * press.value
-                    scaleX = scale
-                    scaleY = scale
-                }.clayRaised(
-                    corner = personality.shape.corner,
-                    face = fill,
-                    tones = tones,
-                    depth = depth,
-                    press = { press.value },
-                ).pointerInput(Unit) {}
+                .clip(shape)
+                .background(fill, shape)
+                .border(
+                    width = if (colors.isDark) 1.dp else 0.dp,
+                    color = colors.outlineVariant.copy(alpha = 0.7f),
+                    shape = shape,
+                )
                 .then(clickModifier)
                 .padding(contentPadding),
     ) {

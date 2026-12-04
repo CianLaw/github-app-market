@@ -28,11 +28,13 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ripple
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -280,37 +283,26 @@ private fun ClassicChip(
     onClick: (() -> Unit)?,
     onRemove: (() -> Unit)?,
 ) {
-    // Claymorphism: soft little clay pills; a selected filter chip is an inflated colour bubble.
+    // HyperOS / MIUI style: flat pill chips, no shadow; selected filter chips use the blue accent.
     val colors = LocalPersonality.current.colors
-    val tones = rememberClayTones()
     val text = if (count != null) "$label  $count" else label
     val accent = kind != KomiChipKind.Info && selected
-    val face = if (accent) colors.primary else colors.surfaceContainerHigh
+    val face = if (accent) colors.primary else colors.surfaceVariant
     val ink = if (accent) colors.onPrimary else colors.onSurface
     val isClickable = onClick != null || kind != KomiChipKind.Info
-
+    val shape = RoundedCornerShape(18.dp)
     val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val press = animateFloatAsState(if (pressed) 1f else 0f, label = "clayChipPress")
 
     Row(
         modifier =
             modifier
-                .graphicsLayer {
-                    val scale = 1f - 0.04f * press.value
-                    scaleX = scale
-                    scaleY = scale
-                }.clayRaised(
-                    corner = 20.dp,
-                    face = face,
-                    tones = tones,
-                    depth = if (accent) 5.dp else 3.dp,
-                    press = { press.value },
-                ).then(
+                .clip(shape)
+                .background(face, shape)
+                .then(
                     if (isClickable) {
                         Modifier.clickable(
                             interactionSource = interaction,
-                            indication = null,
+                            indication = ripple(bounded = true),
                             role = Role.Button,
                             onClick = onClick ?: {},
                         )
@@ -323,8 +315,8 @@ private fun ClassicChip(
                     } else {
                         Modifier
                     },
-                ).heightIn(min = 32.dp)
-                .padding(horizontal = 12.dp, vertical = 5.dp),
+                ).heightIn(min = 34.dp)
+                .padding(horizontal = 13.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

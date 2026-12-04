@@ -4,6 +4,7 @@ import zed.rainxch.core.presentation.personality.clay.rememberClayTones
 import zed.rainxch.core.presentation.personality.clay.clayInset
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -417,10 +418,9 @@ private fun ClassicTextField(
         PasswordVisualTransformation()
     } else VisualTransformation.None
 
-    // Claymorphism: a soft pressed-in well; the field itself is transparent on top of it.
-    val clayColors = LocalPersonality.current.colors
-    val clayTones = rememberClayTones()
-    val fieldShape = RoundedCornerShape(LocalPersonality.current.shape.corner)
+    // HyperOS style: a flat grey rounded search / input well, no inset bevel.
+    val fieldColors = LocalPersonality.current.colors
+    val fieldShape = RoundedCornerShape(24.dp)
 
     TextField(
         value = value,
@@ -428,11 +428,8 @@ private fun ClassicTextField(
         modifier =
             modifier
                 .fillMaxWidth()
-                .clayInset(
-                    corner = LocalPersonality.current.shape.corner,
-                    face = if (hasError) clayColors.error.copy(alpha = 0.10f).compositeOver(clayColors.surfaceVariant) else clayColors.surfaceVariant,
-                    tones = clayTones,
-                ),
+                .clip(fieldShape)
+                .background(fieldColors.surfaceVariant, fieldShape),
         enabled = enabled,
         isError = hasError,
         shape = fieldShape,

@@ -3,9 +3,12 @@ package zed.rainxch.feed.presentation
 import zed.rainxch.githubstore.core.presentation.res.home_search_hint
 import zed.rainxch.core.presentation.components.errors.TechnicalDetails
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -14,8 +17,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -28,8 +33,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -43,6 +51,8 @@ import zed.rainxch.core.presentation.components.buttons.KomiButton
 import zed.rainxch.core.presentation.components.buttons.KomiButtonVariant
 import zed.rainxch.core.presentation.components.cards.DiscoveryRepoCard
 import zed.rainxch.core.presentation.components.cards.KomiRepoCardFeed
+import zed.rainxch.core.presentation.components.GitHubStoreImage
+import zed.rainxch.core.presentation.components.surfaces.KomiSurface
 import zed.rainxch.core.presentation.components.dividers.KomiHorizontalDivider
 import zed.rainxch.core.presentation.components.overlays.KomiToastState
 import zed.rainxch.core.presentation.components.overlays.rememberKomiToastState
@@ -134,7 +144,6 @@ private fun FeedScreen(
             KomiTopBar(
                 title = stringResource(Res.string.feed_masthead_title),
                 titleAccent = stringResource(Res.string.feed_masthead_title_accent),
-                subtitle = stringResource(Res.string.feed_masthead_subtitle),
             )
         },
         toastState = toastState,
@@ -196,14 +205,43 @@ private fun BoxScope.FeedContent(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "feed_search", contentType = "search") {
-            KomiButton(
-                onClick = { onAction(FeedAction.OnSearchClick) },
-                label = stringResource(Res.string.home_search_hint),
-                variant = KomiButtonVariant.Outline,
-                fullWidth = true,
-                leadingIcon = Icons.Rounded.Search,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-            )
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 6.dp)
+                        .height(50.dp)
+                        .clip(RoundedCornerShape(25.dp))
+                        .background(colors.surfaceVariant)
+                        .clickable { onAction(FeedAction.OnSearchClick) }
+                        .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Search,
+                    contentDescription = null,
+                    tint = colors.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp),
+                )
+                KomiText(
+                    text = stringResource(Res.string.home_search_hint),
+                    role = KomiTextRole.Body,
+                    color = colors.onSurfaceVariant,
+                    fontSize = 14.sp,
+                    maxLines = 1,
+                )
+            }
+        }
+
+        item(key = "feed_overview", contentType = "overview") {
+            if (state.repos.isNotEmpty()) {
+                FeedOverviewCard(
+                    repos = state.repos.take(5),
+                    onOpen = { onAction(FeedAction.OnRepoClick(it.repository)) },
+                    onViewAll = { onAction(FeedAction.OnSearchClick) },
+                )
+            }
         }
 
         if (!isDesktop()) {
@@ -279,7 +317,7 @@ private fun BoxScope.FeedContent(
                             },
                             feed = KomiRepoCardFeed.Release,
                             modifier = Modifier.fillMaxWidth()
-                                .padding(horizontal = 12.dp)
+                                .padding(horizontal = 20.dp)
                                 .animateItem(),
                         )
                     }
@@ -295,6 +333,80 @@ private fun BoxScope.FeedContent(
                         }
                     } else if (!state.hasMore) {
                         item(key = "feed_end_cap") { FeedEndCap() }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeedOverviewCard(
+    repos: List<zed.rainxch.core.presentation.model.DiscoveryRepositoryUi>,
+    onOpen: (zed.rainxch.core.presentation.model.DiscoveryRepositoryUi) -> Unit,
+    onViewAll: () -> Unit,
+) {
+    val colors = LocalPersonality.current.colors
+    KomiSurface(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+        contentPadding = PaddingValues(18.dp),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    KomiText(
+                        text = "今日热门",
+                        role = KomiTextRole.Title,
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    KomiText(
+                        text = "GitHub 实时趋势 · 点图标直接打开",
+                        role = KomiTextRole.Body,
+                        color = colors.onSurfaceVariant,
+                        fontSize = 12.sp,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+                Row(
+                    modifier =
+                        Modifier
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(colors.primaryContainer)
+                            .clickable(onClick = onViewAll)
+                            .padding(horizontal = 14.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    KomiText(
+                        text = "查看",
+                        role = KomiTextRole.Label,
+                        color = colors.primary,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                repos.forEach { repo ->
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(54.dp)
+                                .clip(RoundedCornerShape(15.dp))
+                                .background(colors.surfaceVariant)
+                                .clickable { onOpen(repo) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        GitHubStoreImage(
+                            imageModel = { repo.repository.owner.avatarUrl },
+                            modifier = Modifier.fillMaxSize(),
+                        )
                     }
                 }
             }

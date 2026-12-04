@@ -336,18 +336,6 @@ fun SearchScreen(
             )
         },
         toastState = toastState,
-        floatingActionButton = {
-            if (!showLeaderboard) {
-                KomiFab(
-                    onClick = {
-                        onAction(SearchAction.OnFabClick)
-                    },
-                    icon = Icons.Default.Link,
-                    contentDescription = stringResource(Res.string.open_github_link),
-                    label = stringResource(Res.string.open_github_link),
-                )
-            }
-        },
     ) { innerPadding ->
         Box(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
@@ -867,12 +855,12 @@ private fun SearchTopbar(
             Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp),
+                .padding(start = 24.dp, end = 24.dp, top = 18.dp, bottom = 14.dp),
     ) {
         KomiText(
             text = stringResource(Res.string.bottom_nav_search_title),
             role = KomiTextRole.Display,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             modifier = Modifier.padding(start = 2.dp, bottom = 10.dp),
         )
 
@@ -916,10 +904,12 @@ private fun SearchTopbar(
                 multiline = false
             )
 
-            FiltersPillButton(
-                activeCount = state.activeFilterCount,
-                onClick = { onAction(SearchAction.OnToggleFiltersSheet) },
-            )
+            if (state.query.isNotBlank()) {
+                FiltersPillButton(
+                    activeCount = state.activeFilterCount,
+                    onClick = { onAction(SearchAction.OnToggleFiltersSheet) },
+                )
+            }
         }
     }
 }

@@ -15,8 +15,8 @@ private fun classicPrimary(accent: AccentId, dark: Boolean): ClassicPrimary =
     when (accent) {
         // Blue (default)
         AccentId.COBALT ->
-            if (dark) ClassicPrimary(Color(0xFF8FB0FF), Color(0xFF0A1F5C), Color(0xFF2A4396), Color(0xFFDCE6FF))
-            else ClassicPrimary(Color(0xFF3F6AE8), Color(0xFFFFFFFF), Color(0xFFDCE6FF), Color(0xFF0E2A78))
+            if (dark) ClassicPrimary(Color(0xFF74A7FF), Color(0xFF001B3D), Color(0xFF244A7A), Color(0xFFD7E7FF))
+            else ClassicPrimary(Color(0xFF3482FF), Color(0xFFFFFFFF), Color(0xFFE8F1FF), Color(0xFF0B4FA8))
 
         // Red
         AccentId.CRIMSON ->
@@ -59,32 +59,32 @@ private data class ClassicNeutral(
 
 private val LightNeutral =
     ClassicNeutral(
-        background = Color(0xFFEAF0FA),
-        onBackground = Color(0xFF1B2333),
-        surface = Color(0xFFF9FBFF),
-        onSurface = Color(0xFF1B2333),
-        surfaceVariant = Color(0xFFDFE7F5),
-        onSurfaceVariant = Color(0xFF55627C),
-        surfaceContainer = Color(0xFFF1F5FC),
-        surfaceContainerHigh = Color(0xFFE6EDF8),
-        outline = Color(0xFFA9B6D1),
-        outlineVariant = Color(0xFFD3DCEE),
+        background = Color(0xFFF5F6F8),
+        onBackground = Color(0xFF111214),
+        surface = Color(0xFFFFFFFF),
+        onSurface = Color(0xFF111214),
+        surfaceVariant = Color(0xFFEDEEF0),
+        onSurfaceVariant = Color(0xFF666B73),
+        surfaceContainer = Color(0xFFF7F8FA),
+        surfaceContainerHigh = Color(0xFFEFF1F3),
+        outline = Color(0xFFD8DBDF),
+        outlineVariant = Color(0xFFE6E8EB),
         error = Color(0xFFD63A40),
         onError = Color(0xFFFFFFFF),
     )
 
 private val DarkNeutral =
     ClassicNeutral(
-        background = Color(0xFF111725),
-        onBackground = Color(0xFFE7ECF8),
-        surface = Color(0xFF1A2133),
-        onSurface = Color(0xFFE7ECF8),
-        surfaceVariant = Color(0xFF242D45),
-        onSurfaceVariant = Color(0xFFA7B2CB),
-        surfaceContainer = Color(0xFF161C2C),
-        surfaceContainerHigh = Color(0xFF222A40),
-        outline = Color(0xFF6A7696),
-        outlineVariant = Color(0xFF2D3855),
+        background = Color(0xFF0E0F12),
+        onBackground = Color(0xFFF2F3F5),
+        surface = Color(0xFF1C1D21),
+        onSurface = Color(0xFFF2F3F5),
+        surfaceVariant = Color(0xFF2A2B30),
+        onSurfaceVariant = Color(0xFFA8ADB4),
+        surfaceContainer = Color(0xFF17181B),
+        surfaceContainerHigh = Color(0xFF26272C),
+        outline = Color(0xFF3C3E44),
+        outlineVariant = Color(0xFF303238),
         error = Color(0xFFFF8A8F),
         onError = Color(0xFF4A0A10),
     )
@@ -92,11 +92,11 @@ private val DarkNeutral =
 private val AmoledNeutral =
     DarkNeutral.copy(
         background = Color(0xFF000000),
-        surface = Color(0xFF0A0E18),
-        surfaceVariant = Color(0xFF151B2B),
-        surfaceContainer = Color(0xFF05080F),
-        surfaceContainerHigh = Color(0xFF101626),
-        outlineVariant = Color(0xFF202A44),
+        surface = Color(0xFF131417),
+        surfaceVariant = Color(0xFF232429),
+        surfaceContainer = Color(0xFF0A0B0D),
+        surfaceContainerHigh = Color(0xFF1D1E22),
+        outlineVariant = Color(0xFF2A2C31),
     )
 
 fun classicColors(

@@ -119,3 +119,7 @@ The bundled `noto_sans_sc.ttf` is packaged unchanged (17,773,248 bytes).
 ## License
 
 Apache License 2.0 (see `LICENSE`). Original copyright and license notices are kept; see `NOTICE.md`.
+
+## UI credits
+
+The MIUI / HyperOS-inspired UI in this build is adapted from the open-source [HSSkyBoy/AppMarket](https://github.com/HSSkyBoy/AppMarket) project (Apache-2.0), Copyright (c) 2026 Neko Beillc (HSSkyBoy) & AppMarket contributors.

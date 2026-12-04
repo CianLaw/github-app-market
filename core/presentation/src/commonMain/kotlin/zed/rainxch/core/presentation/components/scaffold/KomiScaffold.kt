@@ -57,9 +57,14 @@ fun KomiScaffold(
     val isManga = LocalPersonality.current is MangaPersonality
     val inkDividers = isManga && dividers
 
-    val backdrop = remember(colors) { clayBackdrop(colors) }
+    val backdrop = if (isManga) remember(colors) { clayBackdrop(colors) } else null
 
-    Box(modifier = modifier.fillMaxSize().then(if (isManga) Modifier else Modifier.background(backdrop))) {
+    Box(
+        modifier =
+            modifier.fillMaxSize().then(
+                if (isManga) Modifier else Modifier.background(colors.background),
+            ),
+    ) {
         Scaffold(
             containerColor = if (isManga) colors.background else Color.Transparent,
             contentColor = colors.onBackground,

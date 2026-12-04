@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -31,6 +32,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -165,9 +168,9 @@ private fun ClassicBottomBar(
     onSelect: (String) -> Unit,
     modifier: Modifier,
 ) {
-    // Claymorphism: a floating, softly raised bar; the selected tab is an inflated colour bubble.
+    // HyperOS / MIUI style floating pill: translucent white glass, selected tab gets a soft grey disc.
     val colors = LocalPersonality.current.colors
-    val tones = rememberClayTones()
+    val pillShape = remember { RoundedCornerShape(34.dp) }
 
     Box(
         modifier =
@@ -181,13 +184,16 @@ private fun ClassicBottomBar(
                 Modifier
                     .fillMaxWidth()
                     .height(68.dp)
-                    .clayRaised(corner = 30.dp, face = colors.surface, tones = tones, depth = 9.dp),
+                    .shadow(elevation = 12.dp, shape = pillShape, clip = false)
+                    .clip(pillShape)
+                    .background(colors.surface.copy(alpha = 0.96f), pillShape)
+                    .border(1.dp, colors.outlineVariant.copy(alpha = 0.65f), pillShape),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             items.forEach { item ->
                 val selected = item.id == selectedId
                 val interaction = remember { MutableInteractionSource() }
-                val iconTint = if (selected) colors.onPrimary else colors.onSurfaceVariant
+                val iconTint = if (selected) colors.primary else colors.onSurfaceVariant
                 val labelTint = if (selected) colors.primary else colors.onSurfaceVariant
 
                 Column(
@@ -209,35 +215,28 @@ private fun ClassicBottomBar(
                         Box(
                             modifier =
                                 Modifier
-                                    .size(width = 52.dp, height = 32.dp)
-                                    .then(
-                                        if (selected) {
-                                            Modifier.clayRaised(
-                                                corner = 16.dp,
-                                                face = colors.primary,
-                                                tones = tones,
-                                                depth = 4.dp,
-                                            )
-                                        } else {
-                                            Modifier
-                                        },
+                                    .size(38.dp)
+                                    .background(
+                                        color = if (selected) colors.surfaceVariant else Color.Transparent,
+                                        shape = CircleShape,
                                     ),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 imageVector = if (selected) item.selectedIcon ?: item.icon else item.icon,
                                 contentDescription = item.label,
-                                modifier = Modifier.size(24.dp),
+                                modifier = Modifier.size(23.dp),
                                 tint = iconTint,
                             )
                         }
                     }
-                    Spacer(Modifier.height(3.dp))
+                    Spacer(Modifier.height(2.dp))
                     KomiText(
                         text = item.label,
                         role = KomiTextRole.Label,
                         color = labelTint,
                         fontSize = 11.sp,
+                        fontWeight = if (selected) androidx.compose.ui.text.font.FontWeight.SemiBold else androidx.compose.ui.text.font.FontWeight.Normal,
                         uppercase = false,
                         maxLines = 1,
                     )

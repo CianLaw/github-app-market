@@ -8,8 +8,8 @@ internal val ClassicShape =
         borderPanel = 1.dp,
         borderButton = 1.dp,
         borderChip = 1.dp,
-        corner = 26.dp,
-        cornerSmall = 16.dp,
+        corner = 20.dp,
+        cornerSmall = 14.dp,
         skewStampDeg = 0f,
         badgeRotationDeg = 0f,
     )

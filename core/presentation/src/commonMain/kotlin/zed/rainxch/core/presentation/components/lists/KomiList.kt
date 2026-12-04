@@ -108,11 +108,13 @@ fun KomiListContainer(
 
         is ClassicPersonality -> {
             val colors = personality.colors
-            val tones = rememberClayTones()
+            val shape = RoundedCornerShape(personality.shape.corner)
             Column(
                 modifier = modifier
                     .fillMaxWidth()
-                    .clayRaised(corner = personality.shape.corner, face = colors.surface, tones = tones, depth = 6.dp)
+                    .clip(shape)
+                    .background(colors.surface, shape)
+                    .border(1.dp, colors.outlineVariant.copy(alpha = 0.6f), shape)
                     .padding(6.dp),
                 content = content,
             )

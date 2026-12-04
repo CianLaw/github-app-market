@@ -193,17 +193,8 @@ private fun ClassicIconButton(
 ) {
     val colors = LocalPersonality.current.colors
     val metrics = size.metrics
-    val tones = rememberClayTones()
-    // Claymorphism: filled round buttons float on a soft shadow with a glossy rim.
-    val clayModifier =
-        when (variant) {
-            KomiButtonVariant.Primary,
-            KomiButtonVariant.Tonal,
-            KomiButtonVariant.Destructive,
-            -> modifier.clayControl(corner = 50.dp, tones = tones, depth = 4.dp, enabled = enabled)
-
-            else -> modifier
-        }
+    // HyperOS style: crisp flat round buttons, no shadow / bevel.
+    val clayModifier = modifier
     val content: @Composable () -> Unit = {
         Icon(
             imageVector = icon,

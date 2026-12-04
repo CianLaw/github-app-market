@@ -246,13 +246,8 @@ private fun ClassicButton(
         modifier
             .heightIn(min = metrics.height)
             .then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
-    // Claymorphism: pill buttons float on a soft shadow with a glossy rim (text buttons stay flat).
-    val clayModifier =
-        if (variant == KomiButtonVariant.Text) {
-            buttonModifier
-        } else {
-            buttonModifier.clayControl(corner = 50.dp, tones = tones, depth = 5.dp, enabled = active)
-        }
+    // HyperOS style: flat, crisp pill buttons; no clay shadow or bevel.
+    val clayModifier = buttonModifier
 
     val content: @Composable RowScope.() -> Unit = {
         KomiButtonContent(

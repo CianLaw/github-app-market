@@ -83,6 +83,7 @@ fun KomiTopBar(
                 actions = actions,
                 centerTitle = centerTitle,
                 insets = insets,
+                size = size,
                 modifier = modifier,
             )
         }
@@ -184,7 +185,6 @@ private fun mangaTitle(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ClassicTopBar(
     title: String,
@@ -193,57 +193,84 @@ private fun ClassicTopBar(
     actions: (@Composable RowScope.() -> Unit)?,
     centerTitle: Boolean,
     insets: Boolean,
+    size: KomiTopBarSize,
     modifier: Modifier,
 ) {
-    val windowInsets = if (insets) TopAppBarDefaults.windowInsets else WindowInsets(0, 0, 0, 0)
-    // Claymorphism: the bar is transparent so the soft page backdrop shows through.
-    val barColors =
-        TopAppBarDefaults.topAppBarColors(
-            containerColor = Color.Transparent,
-            scrolledContainerColor = Color.Transparent,
-        )
-    val titleContent: @Composable () -> Unit = {
-        Column {
-            KomiText(
-                text = title,
-                role = KomiTextRole.Title,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            subtitle?.let {
+    val colors = LocalPersonality.current.colors
+    val compact = size == KomiTopBarSize.Compact || leading != null
+    if (compact) {
+        Row(
+            modifier =
+                modifier
+                    .fillMaxWidth()
+                    .background(colors.background)
+                    .then(if (insets) Modifier.statusBarsPadding() else Modifier)
+                    .heightIn(min = 56.dp)
+                    .padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            leading?.invoke()
+            Column(
+                modifier = Modifier.weight(1f),
+                horizontalAlignment = if (centerTitle) Alignment.CenterHorizontally else Alignment.Start,
+            ) {
                 KomiText(
-                    text = it,
-                    role = KomiTextRole.Label,
-                    color = LocalPersonality.current.colors.onSurfaceVariant,
-                    fontSize = 12.sp,
-                    uppercase = false,
+                    text = title,
+                    role = KomiTextRole.Title,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                subtitle?.let {
+                    KomiText(
+                        text = it,
+                        role = KomiTextRole.Label,
+                        color = colors.onSurfaceVariant,
+                        fontSize = 12.sp,
+                        uppercase = false,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
+            actions?.invoke(this)
         }
-    }
-    val navigationIcon: @Composable () -> Unit = { leading?.invoke() }
-    val actionsContent: @Composable RowScope.() -> Unit = actions ?: {}
-
-    if (centerTitle) {
-        CenterAlignedTopAppBar(
-            title = titleContent,
-            navigationIcon = navigationIcon,
-            actions = actionsContent,
-            windowInsets = windowInsets,
-            colors = barColors,
-            modifier = modifier,
-        )
     } else {
-        TopAppBar(
-            title = titleContent,
-            navigationIcon = navigationIcon,
-            actions = actionsContent,
-            windowInsets = windowInsets,
-            colors = barColors,
-            modifier = modifier,
-        )
+        Row(
+            modifier =
+                modifier
+                    .fillMaxWidth()
+                    .background(colors.background)
+                    .then(if (insets) Modifier.statusBarsPadding() else Modifier)
+                    .padding(start = 24.dp, end = 16.dp, top = 22.dp, bottom = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                KomiText(
+                    text = title,
+                    role = KomiTextRole.Display,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                subtitle?.let {
+                    KomiText(
+                        text = it,
+                        role = KomiTextRole.Label,
+                        color = colors.onSurfaceVariant,
+                        fontSize = 12.sp,
+                        uppercase = false,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+            }
+            actions?.invoke(this)
+        }
     }
 }
 

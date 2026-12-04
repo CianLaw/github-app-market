@@ -14,16 +14,16 @@ internal val ClassicType =
             TextStyle(
                 fontFamily = FontFamily.Default,
                 fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
-                lineHeight = 34.sp,
+                fontSize = 32.sp,
+                lineHeight = 40.sp,
                 letterSpacing = (-0.02).em,
             ),
         title =
             TextStyle(
                 fontFamily = FontFamily.Default,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 20.sp,
-                lineHeight = 26.sp,
+                fontSize = 21.sp,
+                lineHeight = 28.sp,
                 letterSpacing = (-0.01).em,
             ),
         stamp =
@@ -38,7 +38,7 @@ internal val ClassicType =
                 fontFamily = FontFamily.Default,
                 fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
-                lineHeight = 20.sp,
+                lineHeight = 21.sp,
             ),
         label =
             TextStyle(

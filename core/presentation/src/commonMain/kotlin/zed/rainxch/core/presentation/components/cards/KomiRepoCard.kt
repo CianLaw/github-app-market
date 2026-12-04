@@ -208,8 +208,8 @@ fun KomiRepoCard(
 
             HorizontalDivider(
                 modifier = Modifier.padding(top = if (compact) 9.dp else 12.dp),
-                thickness = 2.dp,
-                color = colors.outline.copy(alpha = 0.3f),
+                thickness = 1.dp,
+                color = colors.outlineVariant.copy(alpha = 0.8f),
             )
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = if (compact) 9.dp else 11.dp),
@@ -339,12 +339,8 @@ private fun CardIconTile(
                 modifier =
                     Modifier
                         .size(size)
-                        .clayRaised(
-                            corner = 18.dp,
-                            face = colors.surfaceVariant,
-                            tones = rememberClayTones(),
-                            depth = 4.dp,
-                        ),
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(colors.surfaceVariant),
                 contentAlignment = Alignment.Center,
             ) {
                 if (hasImage) {

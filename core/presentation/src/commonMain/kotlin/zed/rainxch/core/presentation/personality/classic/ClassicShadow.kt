@@ -6,9 +6,9 @@ import zed.rainxch.core.presentation.personality.model.PersonalityShadow
 
 internal val ClassicShadow =
     PersonalityShadow(
-        card = DpOffset(0.dp, 1.dp),
+        card = DpOffset(0.dp, 0.dp),
         button = DpOffset(0.dp, 1.dp),
         modal = DpOffset(0.dp, 6.dp),
-        blur = 10.dp,
+        blur = 8.dp,
         pressTranslate = 0.dp,
     )
