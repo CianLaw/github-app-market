@@ -194,7 +194,11 @@ fun LeaderboardRoot(
                 else -> {
                     val loaded = data ?: return@Column
                     HeroCard(
-                        projectCount = loaded.categories.maxOfOrNull { it.total } ?: 0,
+                        projectCount =
+                            loaded.categories
+                                .flatMap { it.entries }
+                                .distinctBy { it.fullName }
+                                .size,
                         updatedAt = loaded.updatedAt,
                         coverage = loaded.coverage,
                     )
