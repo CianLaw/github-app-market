@@ -26,9 +26,10 @@ fun classicPersonality(
     dark: Boolean = false,
     amoled: Boolean = false,
     accent: AccentId = AccentId.COBALT,
+    accentColor: androidx.compose.ui.graphics.Color? = null,
 ): ClassicPersonality =
     ClassicPersonality(
-        colors = classicColors(dark, amoled, accent),
+        colors = classicColors(dark, amoled, accent, accentColor),
         type = ClassicType,
         shape = ClassicShape,
         shadow = ClassicShadow,

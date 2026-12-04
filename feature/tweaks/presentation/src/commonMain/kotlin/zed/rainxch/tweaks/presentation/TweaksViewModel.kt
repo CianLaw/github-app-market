@@ -104,6 +104,7 @@ class TweaksViewModel(
                 loadHideSeenEnabled()
                 loadScrollbarEnabled()
                 loadContentWidth()
+                loadAppearanceExtras()
                 loadTranslationSettings()
                 loadAppLanguage()
                 loadAutoTranslate()
@@ -462,6 +463,49 @@ class TweaksViewModel(
         }
     }
 
+    private fun loadAppearanceExtras() {
+        viewModelScope.launch {
+            tweaksRepository.getFloatingBottomBarEnabled().collect { enabled ->
+                _state.update { it.copy(isFloatingBottomBarEnabled = enabled) }
+            }
+        }
+        viewModelScope.launch {
+            tweaksRepository.getFloatingBottomBarGlassEnabled().collect { enabled ->
+                _state.update { it.copy(isFloatingBottomBarGlassEnabled = enabled) }
+            }
+        }
+        viewModelScope.launch {
+            tweaksRepository.getBlurEnabled().collect { enabled ->
+                _state.update { it.copy(isBlurEnabled = enabled) }
+            }
+        }
+        viewModelScope.launch {
+            tweaksRepository.getNavigationBadgeEnabled().collect { enabled ->
+                _state.update { it.copy(isNavigationBadgeEnabled = enabled) }
+            }
+        }
+        viewModelScope.launch {
+            tweaksRepository.getMonetEnabled().collect { enabled ->
+                _state.update { it.copy(isMonetEnabled = enabled) }
+            }
+        }
+        viewModelScope.launch {
+            tweaksRepository.getPageScale().collect { scale ->
+                _state.update { it.copy(pageScale = scale) }
+            }
+        }
+        viewModelScope.launch {
+            tweaksRepository.getEnabledNavTabs().collect { tabs ->
+                _state.update { it.copy(enabledNavTabs = tabs.toImmutableSet()) }
+            }
+        }
+        viewModelScope.launch {
+            tweaksRepository.getPredictiveBackEnabled().collect { enabled ->
+                _state.update { it.copy(isPredictiveBackEnabled = enabled) }
+            }
+        }
+    }
+
     private fun loadTranslationSettings() {
         viewModelScope.launch {
             tweaksRepository.getTranslationProvider().collect { provider ->
@@ -623,6 +667,57 @@ class TweaksViewModel(
             is TweaksAction.OnContentWidthSelected -> {
                 viewModelScope.launch {
                     tweaksRepository.setContentWidth(action.width)
+                }
+            }
+
+            is TweaksAction.OnFloatingBottomBarToggled -> {
+                viewModelScope.launch {
+                    tweaksRepository.setFloatingBottomBarEnabled(action.enabled)
+                }
+            }
+
+            is TweaksAction.OnFloatingBottomBarGlassToggled -> {
+                viewModelScope.launch {
+                    tweaksRepository.setFloatingBottomBarGlassEnabled(action.enabled)
+                }
+            }
+
+            is TweaksAction.OnBlurToggled -> {
+                viewModelScope.launch {
+                    tweaksRepository.setBlurEnabled(action.enabled)
+                }
+            }
+
+            is TweaksAction.OnNavigationBadgeToggled -> {
+                viewModelScope.launch {
+                    tweaksRepository.setNavigationBadgeEnabled(action.enabled)
+                }
+            }
+
+            is TweaksAction.OnMonetToggled -> {
+                viewModelScope.launch {
+                    tweaksRepository.setMonetEnabled(action.enabled)
+                }
+            }
+
+            is TweaksAction.OnPageScaleChanged -> {
+                viewModelScope.launch {
+                    tweaksRepository.setPageScale(action.scale)
+                }
+            }
+
+            is TweaksAction.OnNavigationTabToggled -> {
+                viewModelScope.launch {
+                    val current = _state.value.enabledNavTabs
+                    if (!action.enabled && current.size <= 1 && action.tab in current) return@launch
+                    val updated = if (action.enabled) current + action.tab else current - action.tab
+                    tweaksRepository.setEnabledNavTabs(updated)
+                }
+            }
+
+            is TweaksAction.OnPredictiveBackToggled -> {
+                viewModelScope.launch {
+                    tweaksRepository.setPredictiveBackEnabled(action.enabled)
                 }
             }
 

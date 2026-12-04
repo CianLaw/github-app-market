@@ -51,6 +51,39 @@ sealed interface TweaksAction {
         val width: ContentWidth,
     ) : TweaksAction
 
+    data class OnFloatingBottomBarToggled(
+        val enabled: Boolean,
+    ) : TweaksAction
+
+    data class OnFloatingBottomBarGlassToggled(
+        val enabled: Boolean,
+    ) : TweaksAction
+
+    data class OnBlurToggled(
+        val enabled: Boolean,
+    ) : TweaksAction
+
+    data class OnNavigationBadgeToggled(
+        val enabled: Boolean,
+    ) : TweaksAction
+
+    data class OnMonetToggled(
+        val enabled: Boolean,
+    ) : TweaksAction
+
+    data class OnPageScaleChanged(
+        val scale: Float,
+    ) : TweaksAction
+
+    data class OnNavigationTabToggled(
+        val tab: String,
+        val enabled: Boolean,
+    ) : TweaksAction
+
+    data class OnPredictiveBackToggled(
+        val enabled: Boolean,
+    ) : TweaksAction
+
     data class OnProxyTypeSelected(
         val scope: ProxyScope,
         val type: ProxyType,

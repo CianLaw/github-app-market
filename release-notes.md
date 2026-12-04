@@ -5,7 +5,7 @@
 - 新增界面缩放：80%–110%，调整后立即全局生效并持久保存。
 - 新增预测性返回开关，仅 Android 14+ 显示；切换后重建 Activity 生效。
 - 桌面端保持统一的 880dp 内容宽度和字号；主题页只显示桌面可用项，Android 专属项自动隐藏。
-- 修复主题页缩放百分比显示成 100%% 的问题。
+- 修复主题页缩放百分比显示成 `100%%` 的问题。
 
 完整源码：https://github.com/CianLaw/github-app-market
 UI 参考：https://github.com/HSSkyBoy/AppMarket

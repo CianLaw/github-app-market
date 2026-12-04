@@ -16,8 +16,9 @@ fun BottomNavigation(
     appUpdateCount: Int,
     modifier: Modifier = Modifier,
     hasUnreadAnnouncements: Boolean = false,
+    enabledTabs: Set<String> = BottomNavigationUtils.DefaultEnabledTabs,
 ) {
-    val allowedScreens = BottomNavigationUtils.allowedScreens()
+    val allowedScreens = BottomNavigationUtils.allowedScreens(enabledTabs)
     if (allowedScreens.none { it.screen::class == currentScreen::class }) return
 
     fun idOf(screen: GithubStoreGraph): String = screen::class.simpleName ?: screen.toString()

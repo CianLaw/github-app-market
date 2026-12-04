@@ -27,6 +27,7 @@ import zed.rainxch.core.presentation.liquid.LocalLiquidBackdrop
 import zed.rainxch.githubstore.core.presentation.liquid.component.FloatingBottomBar
 import zed.rainxch.githubstore.core.presentation.liquid.component.FloatingBottomBarItem
 import zed.rainxch.githubstore.core.presentation.liquid.component.LiquidBottomBarColors
+import zed.rainxch.core.presentation.locals.LocalBottomBarAppearance
 import zed.rainxch.core.presentation.locals.LocalPersonality
 import zed.rainxch.core.presentation.personality.ClassicPersonality
 
@@ -39,7 +40,8 @@ internal actual fun PlatformClassicBottomBar(
 ) {
     val backdrop = LocalLiquidBackdrop.current?.platformBackdrop as? Backdrop
     val personality = LocalPersonality.current as? ClassicPersonality
-    if (backdrop == null || personality == null) {
+    val barAppearance = LocalBottomBarAppearance.current
+    if (backdrop == null || personality == null || !barAppearance.floating) {
         ClassicBottomBarFallback(items, selectedId, onSelect, modifier)
         return
     }
@@ -63,7 +65,7 @@ internal actual fun PlatformClassicBottomBar(
                 containerColor = colors.surfaceContainer,
                 isDark = colors.isDark,
             ),
-            isBlurEnabled = true,
+            isBlurEnabled = barAppearance.glass,
         ) {
             items.forEachIndexed { index, item ->
                 val selected = index == selectedIndex
@@ -73,7 +75,11 @@ internal actual fun PlatformClassicBottomBar(
                     onClick = { onSelect(item.id) },
                 ) {
                     KomiBadgedBox(
-                        badge = { KomiBadge(count = item.badgeCount, size = KomiBadgeSize.Sm) },
+                        badge = {
+                            if (barAppearance.badges) {
+                                KomiBadge(count = item.badgeCount, size = KomiBadgeSize.Sm)
+                            }
+                        },
                     ) {
                         Icon(
                             imageVector = if (selected) item.selectedIcon ?: item.icon else item.icon,

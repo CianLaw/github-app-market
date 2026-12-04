@@ -1,6 +1,7 @@
 package zed.rainxch.core.presentation.personality.classic
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import zed.rainxch.core.domain.model.appearance.AccentId
 import zed.rainxch.core.presentation.personality.model.PersonalityColors
 
@@ -10,6 +11,22 @@ private data class ClassicPrimary(
     val primaryContainer: Color,
     val onPrimaryContainer: Color,
 )
+
+private fun mix(base: Color, other: Color, amount: Float): Color =
+    Color(
+        red = base.red + (other.red - base.red) * amount,
+        green = base.green + (other.green - base.green) * amount,
+        blue = base.blue + (other.blue - base.blue) * amount,
+        alpha = 1f,
+    )
+
+private fun classicPrimaryFromSeed(seed: Color, dark: Boolean): ClassicPrimary {
+    val primary = if (dark) mix(seed, Color.White, 0.42f) else mix(seed, Color.Black, 0.18f)
+    val onPrimary = if (primary.luminance() > 0.55f) Color(0xFF111214) else Color.White
+    val container = if (dark) mix(seed, Color.Black, 0.55f) else mix(seed, Color.White, 0.86f)
+    val onContainer = if (dark) mix(seed, Color.White, 0.84f) else mix(seed, Color.Black, 0.45f)
+    return ClassicPrimary(primary, onPrimary, container, onContainer)
+}
 
 private fun classicPrimary(accent: AccentId, dark: Boolean): ClassicPrimary =
     when (accent) {
@@ -103,8 +120,9 @@ fun classicColors(
     dark: Boolean,
     amoled: Boolean = false,
     accent: AccentId = AccentId.COBALT,
+    accentColor: Color? = null,
 ): PersonalityColors {
-    val primary = classicPrimary(accent, dark)
+    val primary = accentColor?.let { classicPrimaryFromSeed(it, dark) } ?: classicPrimary(accent, dark)
     val neutral =
         when {
             !dark -> LightNeutral

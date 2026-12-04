@@ -44,6 +44,7 @@ import zed.rainxch.core.presentation.components.badge.KomiBadgeSize
 import zed.rainxch.core.presentation.components.badge.KomiBadgedBox
 import zed.rainxch.core.presentation.components.text.KomiText
 import zed.rainxch.core.presentation.components.text.KomiTextRole
+import zed.rainxch.core.presentation.locals.LocalBottomBarAppearance
 import zed.rainxch.core.presentation.locals.LocalPersonality
 import zed.rainxch.core.presentation.personality.ClassicPersonality
 import zed.rainxch.core.presentation.personality.MangaPersonality
@@ -92,6 +93,7 @@ private fun MangaBottomBar(
     modifier: Modifier,
 ) {
     val colors = personality.colors
+    val showBadges = LocalBottomBarAppearance.current.badges
     val pillShape =
         remember(personality.shape.cornerSmall) { RoundedCornerShape(personality.shape.cornerSmall) }
 
@@ -123,7 +125,11 @@ private fun MangaBottomBar(
                 verticalArrangement = Arrangement.Center,
             ) {
                 KomiBadgedBox(
-                    badge = { KomiBadge(count = item.badgeCount, size = KomiBadgeSize.Sm) },
+                    badge = {
+                        if (showBadges) {
+                            KomiBadge(count = item.badgeCount, size = KomiBadgeSize.Sm)
+                        }
+                    },
                 ) {
                     Box(
                         modifier =
@@ -169,6 +175,7 @@ internal fun ClassicBottomBarFallback(
 ) {
     // HyperOS / MIUI style floating pill: translucent white glass, selected tab gets a soft grey disc.
     val colors = LocalPersonality.current.colors
+    val showBadges = LocalBottomBarAppearance.current.badges
     val pillShape = remember { RoundedCornerShape(32.dp) }
 
     Box(
@@ -210,7 +217,11 @@ internal fun ClassicBottomBarFallback(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     KomiBadgedBox(
-                        badge = { KomiBadge(count = item.badgeCount, size = KomiBadgeSize.Sm) },
+                        badge = {
+                            if (showBadges) {
+                                KomiBadge(count = item.badgeCount, size = KomiBadgeSize.Sm)
+                            }
+                        },
                     ) {
                         Icon(
                             imageVector = if (selected) item.selectedIcon ?: item.icon else item.icon,

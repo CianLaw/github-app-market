@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
@@ -167,6 +168,12 @@ fun LazyListScope.profileSections(
     item(key = "app_list") {
         KomiList(
             items = persistentListOf(
+                KomiListItem(
+                    title = stringResource(Res.string.theme_settings_entry_title),
+                    subtitle = stringResource(Res.string.theme_settings_entry_subtitle),
+                    icon = Icons.Outlined.Palette,
+                    onClick = { onAction(ProfileAction.OnThemeClick) },
+                ),
                 KomiListItem(
                     title = stringResource(Res.string.tweaks_title),
                     subtitle = stringResource(Res.string.profile_tweaks_description),

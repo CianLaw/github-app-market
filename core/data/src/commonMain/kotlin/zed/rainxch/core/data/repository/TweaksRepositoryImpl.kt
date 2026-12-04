@@ -215,6 +215,76 @@ class TweaksRepositoryImpl(
         ksafe.safePut(K_CONTENT_WIDTH, width.name)
     }
 
+    override fun getFloatingBottomBarEnabled(): Flow<Boolean> = gatedGetFlow(K_FLOATING_BAR, true)
+
+    override suspend fun setFloatingBottomBarEnabled(enabled: Boolean) {
+        migrationDeferred.await()
+        ksafe.safePut(K_FLOATING_BAR, enabled)
+    }
+
+    override fun getFloatingBottomBarGlassEnabled(): Flow<Boolean> = gatedGetFlow(K_FLOATING_BAR_GLASS, true)
+
+    override suspend fun setFloatingBottomBarGlassEnabled(enabled: Boolean) {
+        migrationDeferred.await()
+        ksafe.safePut(K_FLOATING_BAR_GLASS, enabled)
+    }
+
+    override fun getBlurEnabled(): Flow<Boolean> = gatedGetFlow(K_BLUR, true)
+
+    override suspend fun setBlurEnabled(enabled: Boolean) {
+        migrationDeferred.await()
+        ksafe.safePut(K_BLUR, enabled)
+    }
+
+    override fun getNavigationBadgeEnabled(): Flow<Boolean> = gatedGetFlow(K_NAVIGATION_BADGE, true)
+
+    override suspend fun setNavigationBadgeEnabled(enabled: Boolean) {
+        migrationDeferred.await()
+        ksafe.safePut(K_NAVIGATION_BADGE, enabled)
+    }
+
+    override fun getMonetEnabled(): Flow<Boolean> = gatedGetFlow(K_MONET, false)
+
+    override suspend fun setMonetEnabled(enabled: Boolean) {
+        migrationDeferred.await()
+        ksafe.safePut(K_MONET, enabled)
+    }
+
+    override fun getPageScale(): Flow<Float> =
+        gatedGetFlow(K_PAGE_SCALE, "1.0").map { raw ->
+            raw.toFloatOrNull()?.coerceIn(0.8f, 1.1f) ?: 1f
+        }
+
+    override suspend fun setPageScale(scale: Float) {
+        migrationDeferred.await()
+        ksafe.safePut(K_PAGE_SCALE, scale.coerceIn(0.8f, 1.1f).toString())
+    }
+
+    override fun getEnabledNavTabs(): Flow<Set<String>> =
+        gatedGetFlow(K_ENABLED_NAV_TABS, DEFAULT_NAV_TABS.joinToString(",")).map { raw ->
+            raw.split(',')
+                .map { it.trim().lowercase() }
+                .filter { it in DEFAULT_NAV_TABS }
+                .toSet()
+                .ifEmpty { DEFAULT_NAV_TABS }
+        }
+
+    override suspend fun setEnabledNavTabs(tabs: Set<String>) {
+        migrationDeferred.await()
+        val safe = tabs.map { it.trim().lowercase() }.filter { it in DEFAULT_NAV_TABS }.toSet()
+        ksafe.safePut(
+            K_ENABLED_NAV_TABS,
+            (if (safe.isEmpty()) DEFAULT_NAV_TABS else safe).joinToString(","),
+        )
+    }
+
+    override fun getPredictiveBackEnabled(): Flow<Boolean> = gatedGetFlow(K_PREDICTIVE_BACK, false)
+
+    override suspend fun setPredictiveBackEnabled(enabled: Boolean) {
+        migrationDeferred.await()
+        ksafe.safePut(K_PREDICTIVE_BACK, enabled)
+    }
+
     override fun getTranslationProvider(): Flow<TranslationProvider> =
         gatedGetFlow(K_TRANSLATION_PROVIDER, "").map { TranslationProvider.fromName(it.ifEmpty { null }) }
 
@@ -466,6 +536,7 @@ class TweaksRepositoryImpl(
     companion object {
         private const val DEFAULT_UPDATE_CHECK_INTERVAL_HOURS = 6L
         private const val MIGRATION_MARKER = "__migrated_from_datastore_v1__"
+        private val DEFAULT_NAV_TABS = setOf("home", "github", "profile")
 
         private const val K_THEME = "app_theme"
         private const val K_AMOLED = "amoled_theme"
@@ -512,6 +583,14 @@ class TweaksRepositoryImpl(
         private const val K_STARRED_SORT_RULE = "starred_sort_rule"
         private const val K_FAVOURITES_SORT_RULE = "favourites_sort_rule"
         private const val K_CONTENT_WIDTH = "content_width"
+        private const val K_FLOATING_BAR = "floating_bottom_bar_enabled"
+        private const val K_FLOATING_BAR_GLASS = "floating_bottom_bar_glass"
+        private const val K_BLUR = "blur_enabled"
+        private const val K_NAVIGATION_BADGE = "navigation_badge_enabled"
+        private const val K_MONET = "monet_enabled"
+        private const val K_PAGE_SCALE = "page_scale"
+        private const val K_ENABLED_NAV_TABS = "enabled_nav_tabs"
+        private const val K_PREDICTIVE_BACK = "predictive_back_enabled"
         private const val K_CUSTOM_FORGE_HOSTS = "custom_forge_hosts"
     }
 }

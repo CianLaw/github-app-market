@@ -2,8 +2,11 @@ package zed.rainxch.githubstore
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -14,9 +17,11 @@ import org.koin.compose.viewmodel.koinViewModel
 import zed.rainxch.core.domain.model.appearance.AppPersonality
 import zed.rainxch.core.presentation.personality.classicPersonality
 import zed.rainxch.core.presentation.personality.mangaPersonality
+import zed.rainxch.core.presentation.personality.rememberSystemAccentColor
 import zed.rainxch.core.presentation.personality.toMangaAccent
 import zed.rainxch.core.presentation.personality.toMangaPaper
 import zed.rainxch.core.presentation.personality.utils.PersonalityTheme
+import zed.rainxch.core.presentation.platform.ApplyPredictiveBackPreference
 import zed.rainxch.githubstore.app.components.RateLimitDialog
 import zed.rainxch.githubstore.app.components.SessionExpiredDialog
 import zed.rainxch.githubstore.app.navigation.AppNavigation
@@ -67,6 +72,9 @@ fun App(
     val resolvedDarkTheme = mainState.isDarkTheme ?: isSystemInDarkTheme()
     LaunchedEffect(resolvedDarkTheme) { onResolvedDarkTheme(resolvedDarkTheme) }
 
+    ApplyPredictiveBackPreference(mainState.isPredictiveBackEnabled)
+
+    val monetAccent = rememberSystemAccentColor(resolvedDarkTheme)
     val personality =
         when (mainState.personality) {
             AppPersonality.MANGA -> {
@@ -81,16 +89,26 @@ fun App(
                     dark = resolvedDarkTheme,
                     amoled = mainState.isAmoledTheme,
                     accent = mainState.accent,
+                    accentColor = monetAccent.takeIf { mainState.isMonetEnabled },
                 )
             }
         }
 
-    PersonalityTheme(personality, languageTag = mainState.appLanguageTag) {
-        AppNavigation(
-            navController = navController,
-            isScrollbarEnabled = mainState.isScrollbarEnabled,
-            contentWidth = mainState.contentWidth,
-        )
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density * mainState.pageScale, density.fontScale),
+    ) {
+        PersonalityTheme(personality, languageTag = mainState.appLanguageTag) {
+            AppNavigation(
+                navController = navController,
+                isScrollbarEnabled = mainState.isScrollbarEnabled,
+                contentWidth = mainState.contentWidth,
+                isFloatingBottomBarEnabled = mainState.isFloatingBottomBarEnabled,
+                isFloatingBottomBarGlassEnabled = mainState.isFloatingBottomBarGlassEnabled,
+                isBlurEnabled = mainState.isBlurEnabled,
+                isNavigationBadgeEnabled = mainState.isNavigationBadgeEnabled,
+                enabledNavTabs = mainState.enabledNavTabs,
+            )
 
         if (mainState.showRateLimitDialog && mainState.rateLimitInfo != null && !onAuthScreen) {
             RateLimitDialog(
@@ -138,5 +156,6 @@ fun App(
                 )
             }
         }
+    }
     }
 }

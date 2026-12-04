@@ -46,6 +46,7 @@ fun ProfileRoot(
     onNavigateToWhatsNew: () -> Unit,
     onNavigateToAnnouncements: () -> Unit,
     onNavigateToTweaks: () -> Unit,
+    onNavigateToTheme: () -> Unit,
     onNavigateToAbout: () -> Unit,
     hasUnreadAnnouncements: Boolean,
     viewModel: ProfileViewModel = koinViewModel(),
@@ -109,6 +110,10 @@ fun ProfileRoot(
 
                 ProfileAction.OnTweaksClick -> {
                     onNavigateToTweaks()
+                }
+
+                ProfileAction.OnThemeClick -> {
+                    onNavigateToTheme()
                 }
 
                 ProfileAction.OnAboutClick -> {

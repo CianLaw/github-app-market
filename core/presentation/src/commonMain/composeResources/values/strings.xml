@@ -364,6 +364,32 @@
     <string name="theme_dark">Night</string>
     <string name="theme_system">System</string>
 
+    <string name="theme_settings_title">Theme</string>
+    <string name="theme_dark_mode">Dark mode</string>
+    <string name="theme_settings_entry_title">Theme</string>
+    <string name="theme_settings_entry_subtitle">Dark mode, liquid glass and navigation</string>
+    <string name="theme_section_appearance">Appearance</string>
+    <string name="theme_use_monet">Use Monet colors</string>
+    <string name="theme_blur">Blur</string>
+    <string name="theme_blur_summary">Use blurred surfaces on supported devices</string>
+    <string name="theme_floating_bar">Floating bottom bar</string>
+    <string name="theme_floating_bar_summary">Replace bottom navigation with a floating pill</string>
+    <string name="theme_glass">Liquid glass</string>
+    <string name="theme_glass_summary">Apply translucent glass to the floating bar</string>
+    <string name="theme_nav_badge">Navigation badge</string>
+    <string name="theme_nav_badge_summary">Show the number of updatable apps</string>
+    <string name="theme_section_navigation">Navigation items</string>
+    <string name="theme_nav_home_summary">Release feed and top search</string>
+    <string name="theme_nav_github_summary">Open-source project leaderboard</string>
+    <string name="theme_nav_profile_fixed">“Me” stays available so settings and downloads are always reachable.</string>
+    <string name="theme_section_interaction">Gestures &amp; scale</string>
+    <string name="theme_predictive_back">Predictive back</string>
+    <string name="theme_predictive_back_summary">Enable predictive back gestures</string>
+    <string name="theme_page_scale">Interface scale</string>
+    <string name="theme_page_scale_summary">Adjust the display size</string>
+    <string name="theme_page_scale_value">%1$d%%</string>
+    <string name="theme_page_scale_range">80% – 110%</string>
+
     <string name="added_to_favourites">Repository added to favourites</string>
     <string name="removed_from_favourites">Repository removed from favourites</string>
     <string name="add_to_favourites">Add to favourites</string>

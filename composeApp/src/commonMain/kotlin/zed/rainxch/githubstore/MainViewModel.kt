@@ -105,6 +105,54 @@ class MainViewModel(
         }
 
         viewModelScope.launch {
+            tweaksRepository.getFloatingBottomBarEnabled().collect { enabled ->
+                _state.update { it.copy(isFloatingBottomBarEnabled = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            tweaksRepository.getFloatingBottomBarGlassEnabled().collect { enabled ->
+                _state.update { it.copy(isFloatingBottomBarGlassEnabled = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            tweaksRepository.getBlurEnabled().collect { enabled ->
+                _state.update { it.copy(isBlurEnabled = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            tweaksRepository.getNavigationBadgeEnabled().collect { enabled ->
+                _state.update { it.copy(isNavigationBadgeEnabled = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            tweaksRepository.getMonetEnabled().collect { enabled ->
+                _state.update { it.copy(isMonetEnabled = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
+            tweaksRepository.getPageScale().collect { scale ->
+                _state.update { it.copy(pageScale = scale) }
+            }
+        }
+
+        viewModelScope.launch {
+            tweaksRepository.getEnabledNavTabs().collect { tabs ->
+                _state.update { it.copy(enabledNavTabs = tabs) }
+            }
+        }
+
+        viewModelScope.launch {
+            tweaksRepository.getPredictiveBackEnabled().collect { enabled ->
+                _state.update { it.copy(isPredictiveBackEnabled = enabled) }
+            }
+        }
+
+        viewModelScope.launch {
             tweaksRepository.getAppLanguage().collect { tag ->
                 _state.update { it.copy(appLanguageTag = tag) }
             }

@@ -85,6 +85,38 @@ interface TweaksRepository {
 
     suspend fun setContentWidth(width: ContentWidth)
 
+    fun getFloatingBottomBarEnabled(): Flow<Boolean>
+
+    suspend fun setFloatingBottomBarEnabled(enabled: Boolean)
+
+    fun getFloatingBottomBarGlassEnabled(): Flow<Boolean>
+
+    suspend fun setFloatingBottomBarGlassEnabled(enabled: Boolean)
+
+    fun getBlurEnabled(): Flow<Boolean>
+
+    suspend fun setBlurEnabled(enabled: Boolean)
+
+    fun getNavigationBadgeEnabled(): Flow<Boolean>
+
+    suspend fun setNavigationBadgeEnabled(enabled: Boolean)
+
+    fun getMonetEnabled(): Flow<Boolean>
+
+    suspend fun setMonetEnabled(enabled: Boolean)
+
+    fun getPageScale(): Flow<Float>
+
+    suspend fun setPageScale(scale: Float)
+
+    fun getEnabledNavTabs(): Flow<Set<String>>
+
+    suspend fun setEnabledNavTabs(tabs: Set<String>)
+
+    fun getPredictiveBackEnabled(): Flow<Boolean>
+
+    suspend fun setPredictiveBackEnabled(enabled: Boolean)
+
     fun getTranslationProvider(): Flow<TranslationProvider>
 
     suspend fun setTranslationProvider(provider: TranslationProvider)

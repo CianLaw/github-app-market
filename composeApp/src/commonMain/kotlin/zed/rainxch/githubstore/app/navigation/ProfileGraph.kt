@@ -55,6 +55,9 @@ fun NavGraphBuilder.profileGraph(
                 onNavigateToTweaks = {
                     navController.navigate(GithubStoreGraph.TweaksScreen)
                 },
+                onNavigateToTheme = {
+                    navController.navigate(GithubStoreGraph.ThemeSettingsScreen)
+                },
                 onNavigateToAbout = {
                     navController.navigate(GithubStoreGraph.AboutScreen)
                 },

@@ -119,6 +119,7 @@ class ProfileViewModel(
             ProfileAction.OnWhatsNewClick,
             ProfileAction.OnAnnouncementsClick,
             ProfileAction.OnTweaksClick,
+            ProfileAction.OnThemeClick,
             ProfileAction.OnAboutClick -> Unit
         }
     }

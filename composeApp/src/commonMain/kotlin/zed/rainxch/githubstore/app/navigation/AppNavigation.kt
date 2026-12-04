@@ -48,7 +48,9 @@ import zed.rainxch.core.presentation.components.adaptive.AdaptiveDetailArgs
 import zed.rainxch.core.presentation.components.adaptive.AdaptiveListDetailScaffold
 import zed.rainxch.core.presentation.components.adaptive.rememberAdaptiveListDetailState
 import zed.rainxch.core.presentation.locals.LocalAnimatedVisibilityScope
+import zed.rainxch.core.presentation.locals.LocalBottomBarAppearance
 import zed.rainxch.core.presentation.locals.LocalContentWidth
+import zed.rainxch.core.presentation.locals.BottomBarAppearance
 import zed.rainxch.core.presentation.liquid.LocalLiquidBackdrop
 import zed.rainxch.core.presentation.liquid.rememberLiquidBackdrop
 import zed.rainxch.core.presentation.locals.LocalPersonality
@@ -82,6 +84,7 @@ import zed.rainxch.search.presentation.SearchRoot
 import zed.rainxch.search.presentation.SearchViewModel
 import zed.rainxch.starred.presentation.StarredReposRoot
 import zed.rainxch.tweaks.presentation.TweaksRoot
+import zed.rainxch.tweaks.presentation.theme.ThemeSettingsRoot
 import zed.rainxch.tweaks.presentation.appinfo.AppInfoRoot
 import zed.rainxch.tweaks.presentation.hidden.HiddenRepositoriesRoot
 import zed.rainxch.tweaks.presentation.hosttokens.HostTokensRoot
@@ -94,6 +97,11 @@ fun AppNavigation(
     navController: NavHostController,
     isScrollbarEnabled: Boolean,
     contentWidth: ContentWidth,
+    isFloatingBottomBarEnabled: Boolean = true,
+    isFloatingBottomBarGlassEnabled: Boolean = true,
+    isBlurEnabled: Boolean = true,
+    isNavigationBadgeEnabled: Boolean = true,
+    enabledNavTabs: Set<String> = BottomNavigationUtils.DefaultEnabledTabs,
 ) {
     val appsViewModel = koinViewModel<AppsViewModel>()
     val appsState by appsViewModel.state.collectAsStateWithLifecycle()
@@ -105,6 +113,12 @@ fun AppNavigation(
     CompositionLocalProvider(
         LocalScrollbarEnabled provides isScrollbarEnabled,
         LocalContentWidth provides contentWidth,
+        LocalBottomBarAppearance provides
+            BottomBarAppearance(
+                floating = isFloatingBottomBarEnabled,
+                glass = isBlurEnabled && isFloatingBottomBarGlassEnabled,
+                badges = isNavigationBadgeEnabled,
+            ),
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val rail = maxWidth < 1140.dp
@@ -147,12 +161,29 @@ fun AppNavigation(
                     var bottomBarHeight by remember { mutableStateOf(0.dp) }
                     val currentScreen =
                         navController.currentBackStackEntryAsState().value.getCurrentScreen()
+                    val navItems = BottomNavigationUtils.allowedScreens(enabledNavTabs)
                     val showBottomBar =
                         currentScreen != null &&
                             (!isDesktop() || compactPhoneLayout) &&
-                            BottomNavigationUtils
-                                .allowedScreens()
-                                .any { it.screen::class == currentScreen::class }
+                            navItems.any { it.screen::class == currentScreen::class }
+
+                    LaunchedEffect(enabledNavTabs, currentScreen) {
+                        val currentClass = currentScreen?.let { it::class }
+                        if (currentClass != null) {
+                            val allRootScreens = BottomNavigationUtils.items()
+                            val onRootScreen = allRootScreens.any { it.screen::class == currentClass }
+                            val onVisibleRoot = navItems.any { it.screen::class == currentClass }
+                            if (onRootScreen && !onVisibleRoot) {
+                                navItems.firstOrNull()?.let { item ->
+                                    navController.navigate(item.screen) {
+                                        popUpTo(GithubStoreGraph.ExploreScreen) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            }
+                        }
+                    }
 
                     val liquidBackground = LocalPersonality.current.colors.background
                     val liquidBackdrop = rememberLiquidBackdrop {
@@ -894,6 +925,12 @@ fun AppNavigation(
                                 )
                             }
 
+                            composable<GithubStoreGraph.ThemeSettingsScreen> {
+                                ThemeSettingsRoot(
+                                    onNavigateBack = { navController.popBackStack() },
+                                )
+                            }
+
                             composable<GithubStoreGraph.AboutScreen> {
                                 AppInfoRoot(
                                     onNavigateBack = { navController.popBackStack() },
@@ -1064,6 +1101,7 @@ fun AppNavigation(
                                     !it.installedApp.isPendingInstall
                             },
                             hasUnreadAnnouncements = false,
+                            enabledTabs = enabledNavTabs,
                         )
                     }
                     }

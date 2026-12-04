@@ -193,6 +193,32 @@
     <string name="theme_dark">深色</string>
     <string name="theme_system">跟随系统</string>
 
+    <string name="theme_settings_title">主题</string>
+    <string name="theme_dark_mode">深色模式</string>
+    <string name="theme_settings_entry_title">主题</string>
+    <string name="theme_settings_entry_subtitle">深色模式、液态玻璃与导航栏</string>
+    <string name="theme_section_appearance">外观</string>
+    <string name="theme_use_monet">使用 Monet 取色</string>
+    <string name="theme_blur">模糊</string>
+    <string name="theme_blur_summary">在支持的设备上使用模糊表面</string>
+    <string name="theme_floating_bar">悬浮底栏</string>
+    <string name="theme_floating_bar_summary">将底部导航栏替换为悬浮样式</string>
+    <string name="theme_glass">液态玻璃</string>
+    <string name="theme_glass_summary">为悬浮底栏应用半透明玻璃效果</string>
+    <string name="theme_nav_badge">导航栏角标</string>
+    <string name="theme_nav_badge_summary">显示可更新应用数量</string>
+    <string name="theme_section_navigation">导航栏项目</string>
+    <string name="theme_nav_home_summary">显示今日推荐与精选内容</string>
+    <string name="theme_nav_github_summary">浏览开源项目排行榜</string>
+    <string name="theme_nav_profile_fixed">“我的”保持固定显示，保证设置和下载入口始终可用。</string>
+    <string name="theme_section_interaction">手势与缩放</string>
+    <string name="theme_predictive_back">预测性返回</string>
+    <string name="theme_predictive_back_summary">启用预测性返回手势</string>
+    <string name="theme_page_scale">界面缩放</string>
+    <string name="theme_page_scale_summary">调整界面显示大小</string>
+    <string name="theme_page_scale_value">%1$d%%</string>
+    <string name="theme_page_scale_range">80% – 110%</string>
+
     <string name="added_to_favourites">已添加到收藏</string>
     <string name="removed_from_favourites">已从收藏中移除</string>
     <string name="add_to_favourites">添加到收藏</string>

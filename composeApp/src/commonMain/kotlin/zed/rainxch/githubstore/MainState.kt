@@ -22,5 +22,13 @@ data class MainState(
     val currentFontTheme: FontTheme = FontTheme.CUSTOM,
     val isScrollbarEnabled: Boolean = false,
     val contentWidth: ContentWidth = ContentWidth.COMPACT,
+    val isFloatingBottomBarEnabled: Boolean = true,
+    val isFloatingBottomBarGlassEnabled: Boolean = true,
+    val isBlurEnabled: Boolean = true,
+    val isNavigationBadgeEnabled: Boolean = true,
+    val isMonetEnabled: Boolean = false,
+    val pageScale: Float = 1f,
+    val enabledNavTabs: Set<String> = setOf("home", "github", "profile"),
+    val isPredictiveBackEnabled: Boolean = false,
     val appLanguageTag: String? = null,
 )

@@ -27,5 +27,7 @@ sealed interface ProfileAction {
 
     data object OnTweaksClick : ProfileAction
 
+    data object OnThemeClick : ProfileAction
+
     data object OnAboutClick : ProfileAction
 }
