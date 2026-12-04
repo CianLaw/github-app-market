@@ -1,0 +1,45 @@
+name: Publish release
+
+on:
+  push:
+    paths:
+      - '.bootstrap/release.trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read metadata
+        id: meta
+        run: |
+          echo "tag=$(jq -r .tag release.json)" >> "$GITHUB_OUTPUT"
+          echo "title=$(jq -r .name release.json)" >> "$GITHUB_OUTPUT"
+          echo "apk_url=$(jq -r .apk_url release.json)" >> "$GITHUB_OUTPUT"
+          echo "asset_name=$(jq -r .asset_name release.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Download APK
+        run: curl -fL "${{ steps.meta.outputs.apk_url }}" -o "/tmp/${{ steps.meta.outputs.asset_name }}"
+
+      - name: Verify APK
+        run: |
+          ls -lh "/tmp/${{ steps.meta.outputs.asset_name }}"
+          file "/tmp/${{ steps.meta.outputs.asset_name }}"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          ASSET="/tmp/${{ steps.meta.outputs.asset_name }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
+          else
+            gh release create "$TAG" "$ASSET" --title "${{ steps.meta.outputs.title }}" --notes-file release-notes.md
+          fi
