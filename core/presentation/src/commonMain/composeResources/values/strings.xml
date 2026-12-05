@@ -178,6 +178,39 @@
 
     <!-- Headers -->
     <string name="about_this_app">About this app</string>
+    <string name="details_store_author">Author</string>
+    <string name="details_store_byline">By %1$s</string>
+    <string name="details_store_overview">Overview</string>
+    <string name="details_store_releases">Releases</string>
+    <string name="details_store_stats">Stats</string>
+    <string name="details_store_issues">Issues</string>
+    <string name="details_store_project_about">About this project</string>
+    <string name="details_store_view_full_readme">View full README</string>
+    <string name="details_store_screenshots">Screenshots</string>
+    <string name="details_store_supported_platforms">Supported platforms</string>
+    <string name="details_store_no_platforms">No platform builds found in releases.</string>
+    <string name="details_store_project_info">Project info</string>
+    <string name="details_store_language">Language</string>
+    <string name="details_store_default_branch">Default branch</string>
+    <string name="details_store_last_push">Last push</string>
+    <string name="details_store_release_notes">Release notes</string>
+    <string name="details_store_full_release_notes">View full release notes</string>
+    <string name="details_store_release_history">Release history</string>
+    <string name="details_store_no_releases">No releases yet.</string>
+    <string name="details_store_view_on_github">View on GitHub</string>
+    <string name="details_store_pre_release">Pre-release</string>
+    <string name="details_store_supported">Supported</string>
+    <string name="details_store_open_source">Open source</string>
+    <string name="details_store_no_summary">No detailed description provided.</string>
+    <string name="details_store_back">Back</string>
+    <string name="details_store_more">More actions</string>
+    <string name="details_store_favorite">Favorite</string>
+    <string name="details_store_unfavorite">Remove from favorites</string>
+    <string name="details_store_star">Star</string>
+    <string name="details_store_unstar">Unstar</string>
+    <string name="details_store_no_installable">No installable package for this platform.</string>
+    <string name="details_store_platform_build">%1$s build</string>
+
     <string name="install_logs">Install logs</string>
     <string name="whats_new">What’s New</string>
 

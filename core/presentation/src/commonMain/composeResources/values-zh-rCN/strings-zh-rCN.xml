@@ -118,6 +118,39 @@
     <string name="theme_plum">Plum</string>
 
     <string name="about_this_app">关于此应用</string>
+    <string name="details_store_author">作者</string>
+    <string name="details_store_byline">作者 · %1$s</string>
+    <string name="details_store_overview">详情</string>
+    <string name="details_store_releases">版本</string>
+    <string name="details_store_stats">统计</string>
+    <string name="details_store_issues">问题</string>
+    <string name="details_store_project_about">项目介绍</string>
+    <string name="details_store_view_full_readme">查看完整说明</string>
+    <string name="details_store_screenshots">项目截图</string>
+    <string name="details_store_supported_platforms">适配平台</string>
+    <string name="details_store_no_platforms">该仓库暂未提供平台安装包。</string>
+    <string name="details_store_project_info">项目信息</string>
+    <string name="details_store_language">开发语言</string>
+    <string name="details_store_default_branch">默认分支</string>
+    <string name="details_store_last_push">最近更新</string>
+    <string name="details_store_release_notes">更新内容</string>
+    <string name="details_store_full_release_notes">查看完整更新日志</string>
+    <string name="details_store_release_history">版本记录</string>
+    <string name="details_store_no_releases">暂无发布版本。</string>
+    <string name="details_store_view_on_github">在 GitHub 查看项目</string>
+    <string name="details_store_pre_release">预发布</string>
+    <string name="details_store_supported">支持</string>
+    <string name="details_store_open_source">开源项目</string>
+    <string name="details_store_no_summary">暂无详细说明。</string>
+    <string name="details_store_back">返回</string>
+    <string name="details_store_more">更多操作</string>
+    <string name="details_store_favorite">收藏</string>
+    <string name="details_store_unfavorite">取消收藏</string>
+    <string name="details_store_star">星标</string>
+    <string name="details_store_unstar">取消星标</string>
+    <string name="details_store_no_installable">当前平台暂无可用安装包。</string>
+    <string name="details_store_platform_build">%1$s 版本</string>
+
     <string name="install_logs">安装日志</string>
     <string name="whats_new">更新内容</string>
 

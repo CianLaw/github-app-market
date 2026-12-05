@@ -1,0 +1,28 @@
+{
+  "versionCode": 190214,
+  "versionName": "1.9.14",
+  "releaseDate": "2026-12-05",
+  "showAsSheet": true,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "所有开源项目详情页统一改成商店式布局：全宽头图、作者称呼、Android / Windows / macOS / Linux / iOS 平台标签。"
+      ]
+    },
+    {
+      "type": "IMPROVED",
+      "bullets": [
+        "README 长文只保留三行摘要，完整说明收进单独入口。",
+        "横屏和竖屏截图分开适配，不再被硬裁成空白卡片。",
+        "电脑端内容宽度、字号层级和底部安装条宽度全部统一。"
+      ]
+    },
+    {
+      "type": "HEADS_UP",
+      "bullets": [
+        "平台标签会结合发布产物、仓库描述和标签自动识别，老项目也能显示完整适配系统。"
+      ]
+    }
+  ]
+}

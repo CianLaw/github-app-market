@@ -56,8 +56,8 @@ ktlint-gradle = "12.1.1"
 flatpak-gradle-generator = "1.7.0"
 
 projectApplicationId = "com.githubappmarket.app"
-projectVersionName = "1.9.13"
-projectVersionCode = "190213"
+projectVersionName = "1.9.14"
+projectVersionCode = "190214"
 # desktop installers (jpackage) only accept numeric versions
 projectDesktopPackageVersion = "1.9.2"
 projectMinSdkVersion = "26"

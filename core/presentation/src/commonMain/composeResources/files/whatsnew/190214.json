@@ -1,0 +1,28 @@
+{
+  "versionCode": 190214,
+  "versionName": "1.9.14",
+  "releaseDate": "2026-12-05",
+  "showAsSheet": true,
+  "sections": [
+    {
+      "type": "NEW",
+      "bullets": [
+        "Every open-source project now opens in a store-style detail page with a full-width cover, author byline and Android / Windows / macOS / Linux / iOS labels."
+      ]
+    },
+    {
+      "type": "IMPROVED",
+      "bullets": [
+        "Long README content is folded into a short project summary with a separate full-description link.",
+        "Landscape and portrait screenshots are laid out separately instead of being cropped into blank cards.",
+        "Desktop content width, type sizes and the bottom install bar now share one consistent width."
+      ]
+    },
+    {
+      "type": "HEADS_UP",
+      "bullets": [
+        "Platform labels are built from release assets, repository metadata and topics, so older projects also show every supported OS."
+      ]
+    }
+  ]
+}

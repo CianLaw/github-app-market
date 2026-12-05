@@ -1,18 +1,24 @@
 package zed.rainxch.details.presentation
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
@@ -33,6 +39,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
@@ -40,11 +47,11 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
@@ -55,6 +62,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import zed.rainxch.core.domain.isDesktop
 import zed.rainxch.core.domain.model.error.RefreshError
 import zed.rainxch.core.domain.model.installation.InstallSource
+import zed.rainxch.core.domain.model.installation.isReallyInstalled
 import zed.rainxch.core.domain.model.repository.DiscoveryPlatform
 import zed.rainxch.core.presentation.components.ScrollbarContainer
 import zed.rainxch.core.presentation.components.bars.KomiTopBar
@@ -72,20 +80,33 @@ import zed.rainxch.core.presentation.components.refresh.KomiPullToRefresh
 import zed.rainxch.core.presentation.components.scaffold.KomiScaffold
 import zed.rainxch.core.presentation.components.text.KomiText
 import zed.rainxch.core.presentation.components.text.KomiTextRole
+import zed.rainxch.core.presentation.locals.LocalPersonality
 import zed.rainxch.core.presentation.locals.LocalScrollbarEnabled
 import zed.rainxch.core.presentation.personality.utils.PersonalityPreview
 import zed.rainxch.core.presentation.utils.ObserveAsEvents
 import zed.rainxch.core.presentation.utils.arrowKeyScroll
+import zed.rainxch.core.presentation.utils.constrainedContentWidth
 import zed.rainxch.core.presentation.utils.contentWidthCap
 import zed.rainxch.core.presentation.utils.isPullToRefreshSupported
 import zed.rainxch.details.presentation.components.ApkInspectSheet
+import zed.rainxch.details.presentation.components.InspectApkButton
+import zed.rainxch.details.presentation.components.SmartInstallButton
 import zed.rainxch.details.presentation.components.sections.about
 import zed.rainxch.details.presentation.components.sections.header
 import zed.rainxch.details.presentation.components.sections.logs
 import zed.rainxch.details.presentation.components.sections.releaseChannel
 import zed.rainxch.details.presentation.components.sections.stats
 import zed.rainxch.details.presentation.components.sections.whatsNew
+import zed.rainxch.details.presentation.components.store.StoreDetailHeader
+import zed.rainxch.details.presentation.components.store.StoreDetailTab
+import zed.rainxch.details.presentation.components.store.StoreDetailTabBar
+import zed.rainxch.details.presentation.components.store.storeOverviewTab
+import zed.rainxch.details.presentation.components.store.storeReleasesTab
+import zed.rainxch.details.presentation.components.store.storeStatsTab
 import zed.rainxch.details.presentation.components.states.ErrorState
+import zed.rainxch.details.presentation.utils.buildReadmeSummary
+import zed.rainxch.details.presentation.utils.extractReadmeImages
+import zed.rainxch.details.presentation.utils.resolveDetailPlatforms
 import zed.rainxch.githubstore.core.presentation.res.*
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
@@ -191,6 +212,17 @@ fun DetailsRoot(
                     repo.owner.login,
                     repo.name,
                     repo.sourceHost,
+                )
+            }
+        },
+        onOpenFullReadme = state.repository?.let { repo ->
+            {
+                onNavigateToAbout(
+                    repo.id,
+                    repo.owner.login,
+                    repo.name,
+                    repo.sourceHost,
+                    null,
                 )
             }
         },
@@ -438,32 +470,22 @@ fun DetailsRoot(
 }
 
 @Composable
+@OptIn(ExperimentalFoundationApi::class)
 fun DetailsScreen(
     state: DetailsState,
     onAction: (DetailsAction) -> Unit,
     toastState: KomiToastState,
     onTranslateLanguage: ((String) -> Unit)? = null,
     onReadMoreWhatsNew: (() -> Unit)? = null,
+    onOpenFullReadme: (() -> Unit)? = null,
     onOpenIssues: (() -> Unit)? = null,
     onOpenSecurity: (() -> Unit)? = null,
 ) {
     KomiScaffold(
-        topBar = {
-            KomiTopBar(
-                title = "",
-                leading = {
-                    KomiIconButton(
-                        icon = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = stringResource(Res.string.navigate_back),
-                        onClick = { onAction(DetailsAction.OnNavigateBackClick) },
-                    )
-                },
-                actions = {
-                    if (state.repository != null) {
-                        DetailsActions(state = state, onAction = onAction)
-                    }
-                }
-            )
+        bottomBar = {
+            if (!state.isLoading && state.errorMessage == null && state.repository != null) {
+                StoreInstallBar(state = state, onAction = onAction)
+            }
         },
         toastState = toastState
     ) { innerPadding ->
@@ -484,30 +506,44 @@ fun DetailsScreen(
             return@KomiScaffold
         }
 
-        val density = LocalDensity.current
-        var containerHeightDp by remember { mutableStateOf(0.dp) }
-        val collapsedSectionHeight = containerHeightDp * 0.4f
+        val repository = state.repository
+        val readmeImages = remember(repository?.id, state.readmeMarkdown) {
+            repository?.let {
+                extractReadmeImages(
+                    markdown = state.readmeMarkdown,
+                    owner = it.owner.login,
+                    repo = it.name,
+                    branch = it.defaultBranch,
+                )
+            }.orEmpty()
+        }
+        val readmeSummary = remember(repository?.id, state.readmeMarkdown, repository?.description) {
+            buildReadmeSummary(
+                markdown = state.readmeMarkdown,
+                fallback = repository?.description,
+            )
+        }
+        val platforms = remember(repository, state.allReleases) {
+            resolveDetailPlatforms(repository, state.allReleases)
+        }
+
+        var selectedTab by remember { mutableStateOf(StoreDetailTab.OVERVIEW) }
         val listState = rememberLazyListState()
         val isScrollbarEnabled = LocalScrollbarEnabled.current
         val contentWidthDp = contentWidthCap()
         val pullEnabled = remember { isPullToRefreshSupported() }
-
         val isDesktop = remember { isDesktop() }
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .padding(innerPadding)
                 .scrollable(
                     state = listState,
                     orientation = Orientation.Vertical,
-
                     reverseDirection = true,
                     enabled = isDesktop,
-                )
-                .onSizeChanged { size ->
-
-                    val newHeight = with(density) { size.height.toDp() }
-                    if (newHeight != containerHeightDp) containerHeightDp = newHeight
-                },
+                ),
             contentAlignment = Alignment.Center,
         ) {
             ScrollbarContainer(
@@ -535,7 +571,7 @@ fun DetailsScreen(
                             } else {
                                 false
                             }
-                        }.padding(innerPadding)
+                        }
 
                 PullToRefreshHost(
                     enabled = pullEnabled,
@@ -545,58 +581,123 @@ fun DetailsScreen(
                     LazyColumn(
                         state = listState,
                         modifier = listModifier,
-                        contentPadding = PaddingValues(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(24.dp),
+                        contentPadding = PaddingValues(bottom = 12.dp),
                     ) {
-                        header(
-                            state = state,
-                            onAction = onAction,
+                        item(key = "store_header") {
+                            StoreDetailHeader(
+                                state = state,
+                                heroImage = readmeImages.firstOrNull(),
+                                platforms = platforms,
+                                onAction = onAction,
+                            )
+                        }
+
+                        stickyHeader(key = "store_detail_tabs") {
+                            StoreDetailTabBar(
+                                selected = selectedTab,
+                                onSelect = { tab ->
+                                    selectedTab = tab
+                                },
+                                modifier = Modifier.padding(top = 2.dp),
+                            )
+                        }
+
+                        when (selectedTab) {
+                            StoreDetailTab.OVERVIEW -> storeOverviewTab(
+                                state = state,
+                                summary = readmeSummary,
+                                images = readmeImages,
+                                platforms = platforms,
+                                onOpenReadme = onOpenFullReadme,
+                                onAction = onAction,
+                            )
+
+                            StoreDetailTab.RELEASES -> storeReleasesTab(
+                                state = state,
+                                onAction = onAction,
+                                onOpenFullReleaseNotes = onReadMoreWhatsNew,
+                            )
+
+                            StoreDetailTab.STATS -> storeStatsTab(
+                                state = state,
+                                onOpenIssues = onOpenIssues,
+                                onOpenSecurity = onOpenSecurity,
+                                onAction = onAction,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StoreInstallBar(
+    state: DetailsState,
+    onAction: (DetailsAction) -> Unit,
+) {
+    val colors = LocalPersonality.current.colors
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.background),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .constrainedContentWidth()
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(colors.outline.copy(alpha = 0.55f)),
+            )
+            if (state.primaryAsset == null) {
+                KomiText(
+                    text = stringResource(Res.string.details_store_no_installable),
+                    role = KomiTextRole.Label,
+                    fontSize = 11.sp,
+                    color = colors.onSurfaceVariant,
+                    maxLines = 1,
+                    uppercase = false,
+                )
+                KomiButton(
+                    onClick = { onAction(DetailsAction.OpenRepoInBrowser) },
+                    label = stringResource(Res.string.details_store_view_on_github),
+                    variant = KomiButtonVariant.Primary,
+                    size = KomiButtonSize.Lg,
+                    fullWidth = true,
+                    leadingIcon = Icons.Default.OpenInBrowser,
+                )
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    SmartInstallButton(
+                        isDownloading = state.isDownloading,
+                        isInstalling = state.isInstalling,
+                        progress = state.downloadProgressPercent,
+                        primaryAsset = state.primaryAsset,
+                        state = state,
+                        onAction = onAction,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (state.installedApp?.isReallyInstalled() == true) {
+                        InspectApkButton(
+                            showCoachmark = false,
+                            onClick = { onAction(DetailsAction.OnInspectApk) },
+                            onCoachmarkDismiss = {
+                                onAction(DetailsAction.OnAcknowledgeApkInspectCoachmark)
+                            },
                         )
-
-                        state.stats?.let { stats ->
-                            stats(
-                                repoStats = stats,
-                            )
-                        }
-
-                        releaseChannel(
-                            state = state,
-                            onAction = onAction,
-                        )
-
-                        if (onOpenIssues != null || onOpenSecurity != null) {
-                            item(key = "repo_pages_actions") {
-                                RepoPagesActionRow(
-                                    onOpenIssues = onOpenIssues,
-                                    onOpenSecurity = onOpenSecurity,
-                                )
-                            }
-                        }
-
-                        state.selectedRelease?.let { release ->
-                            whatsNew(
-                                release = release,
-                                isExpanded = state.isWhatsNewExpanded,
-                                onToggleExpanded = { onAction(DetailsAction.ToggleWhatsNewExpanded) },
-                                collapsedHeight = collapsedSectionHeight,
-                                measuredHeightPx = state.whatsNewMeasuredHeightPx,
-                                onMeasured = { onAction(DetailsAction.OnWhatsNewMeasured(it)) },
-                                onReadMore = onReadMoreWhatsNew,
-                            )
-                        }
-
-                        state.readmeMarkdown?.let {
-                            about(
-                                readmeMarkdown = state.readmeMarkdown,
-                                readmeLanguage = state.readmeLanguage,
-                                onTranslateLanguage = onTranslateLanguage,
-                            )
-                        }
-
-
-                        if (state.installLogs.isNotEmpty()) {
-                            logs(state)
-                        }
                     }
                 }
             }
